@@ -236,7 +236,7 @@
         </a>
         <button class="btn btn-beta" type="button" id="betaOpen">
           <span class="bdot" aria-hidden="true"></span>
-          <span data-i18n="cta.beta">看看 BETA 版</span>
+          <span data-i18n="cta.beta">看看 v1.0.5 预发布</span>
         </button>
       </div>
       <div class="meta">
@@ -339,19 +339,19 @@
       </div>
     </div>
     <div class="wrap beta-hero-inner">
-      <div class="beta-kicker">BETA · v1.0.5</div>
-      <h1 data-i18n="beta.title">v1.0.5-BETA</h1>
-      <p class="tag" data-i18n="beta.lead">新增任务页、长期记忆 v2、媒体生成与语音朗读；代码执行、平台支持和内置 skill 也得到了扩展</p>
+      <div class="beta-kicker">PRE-RELEASE · v1.0.5</div>
+      <h1 data-i18n="beta.title">v1.0.5</h1>
+      <p class="tag" data-i18n="beta.lead">任务、记忆与历史回查转正，新增后端控制台与关窗转后台；静默异常可审计，单实例防重复进程</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.5-BETA_media_enabled/LocalHarnessv1.0.5-BETA_media_enabled.zip" download>
+        <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.5/LocalHarnessv1.0.5.zip" download>
           <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
-          <span data-i18n="beta.download">下载 BETA 包</span>
+          <span data-i18n="beta.download">下载 v1.0.5 预发布包</span>
         </a>
-        <a class="btn btn-ghost" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/tag/v1.0.5-BETA_media_enabled" target="_blank" rel="noopener">
+        <a class="btn btn-ghost" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/tag/v1.0.5" target="_blank" rel="noopener">
           <span data-i18n="beta.release">Release 说明</span>
         </a>
       </div>
-      <p class="beta-warning" data-i18n="beta.note">预发布版本，接口与行为可能继续调整；稳定版仍以下载页为准</p>
+      <p class="beta-warning" data-i18n="beta.note">预发布版本：接口与行为仍可能微调，确认稳定后会转为正式版；正式版下载仍以下载页为准</p>
     </div>
   </header>
 
@@ -359,7 +359,7 @@
     <div class="wrap">
       <div class="sec-h">
         <h2 data-i18n="beta.compare.title">和 v1.0.4 比，多了什么</h2>
-        <p data-i18n="beta.compare.sub">丰富而不失安全</p>
+        <p data-i18n="beta.compare.sub">稳与全，且守得住</p>
       </div>
       <div class="beta-table-wrap">
         <table class="beta-table">
@@ -367,34 +367,39 @@
             <tr>
               <th data-i18n="beta.cmp.aspect">方面</th>
               <th>v1.0.4</th>
-              <th>v1.0.5-BETA</th>
+              <th>v1.0.5</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td data-i18n="beta.cmp.ui.a">界面</td>
               <td data-i18n="beta.cmp.ui.old">对话 / 技能 / 设置 / 日志</td>
-              <td data-i18n="beta.cmp.ui.new">新增「任务」页，共 5 个</td>
+              <td data-i18n="beta.cmp.ui.new">新增「任务」页与设置「后端」子页，共 5 个页签</td>
             </tr>
             <tr>
               <td data-i18n="beta.cmp.task.a">后台任务</td>
               <td data-i18n="beta.cmp.task.old">无</td>
-              <td data-i18n="beta.cmp.task.new">子代理 / 命令 / 媒体，可取消、超时可调</td>
+              <td data-i18n="beta.cmp.task.new">子代理 / 命令 / 媒体；结果持久化、写回发起会话、可取消、超时可调</td>
             </tr>
             <tr>
-              <td data-i18n="beta.cmp.mem.a">长期记忆</td>
+              <td data-i18n="beta.cmp.mem.a">记忆与历史</td>
               <td data-i18n="beta.cmp.mem.old">无</td>
-              <td data-i18n="beta.cmp.mem.new">main / project / topic，搜索、回收站</td>
+              <td data-i18n="beta.cmp.mem.new">main / project / topic；历史会话只读回查</td>
+            </tr>
+            <tr>
+              <td data-i18n="beta.cmp.backend.a">后端与模型</td>
+              <td data-i18n="beta.cmp.backend.old">无</td>
+              <td data-i18n="beta.cmp.backend.new">ComfyUI / LM Studio / TTS 控制台：探活、模型清单、启停、休眠与唤醒</td>
             </tr>
             <tr>
               <td data-i18n="beta.cmp.media.a">媒体与语音</td>
               <td data-i18n="beta.cmp.media.old">只能看图、视频抽帧</td>
-              <td data-i18n="beta.cmp.media.new">生图 / 图生图 / 视频；三种语音引擎</td>
+              <td data-i18n="beta.cmp.media.new">生图 / 图生图 / 视频；三种语音引擎；媒体休眠守卫</td>
             </tr>
             <tr>
               <td data-i18n="beta.cmp.perm.a">权限与出网</td>
               <td data-i18n="beta.cmp.perm.old">无权限开关；出网仅 ask_cloud</td>
-              <td data-i18n="beta.cmp.perm.new">6 个开关；新增 web_fetch、MCP、全文件访问</td>
+              <td data-i18n="beta.cmp.perm.new">6 个开关；新增 web_fetch、MCP、全文件访问（BETA，默认关）</td>
             </tr>
             <tr>
               <td data-i18n="beta.cmp.skill.a">内置 skill</td>
@@ -418,33 +423,33 @@
         <div class="beta-grid">
           <div class="beta-card">
             <span class="k">01</span>
-            <h3 data-i18n="beta.1.t">任务与后台</h3>
-            <p data-i18n="beta.1.d">子代理、纯命令、媒体三类后台任务都立即返回；任务页约 1 秒自动刷新，可取消，超时在设置里自己定。</p>
+            <h3 data-i18n="beta.1.t">任务、记忆与历史</h3>
+            <p data-i18n="beta.1.d">后台结果持久化并按发起会话投递（切会话不串台，模型不在时先落盘）；记忆原子写入、待批准去重限流；历史回查与 SQLite/JSONL 自动对账。全部不再标 BETA。</p>
           </div>
           <div class="beta-card">
             <span class="k">02</span>
-            <h3 data-i18n="beta.2.t">长期记忆 v2</h3>
-            <p data-i18n="beta.2.d">main 每轮注入，project / topic 按需加载；写入可逐条确认或进待批准队列；支持搜索、来源筛选、回收站与沉睡归档。</p>
+            <h3 data-i18n="beta.2.t">后端控制台</h3>
+            <p data-i18n="beta.2.d">设置 → 后端：查看 ComfyUI / LM Studio / TTS 的运行状态与已装模型，复制该填到哪个字段，按声明命令启停、释放内存、看日志。</p>
           </div>
           <div class="beta-card">
             <span class="k">03</span>
-            <h3 data-i18n="beta.3.t">媒体生成</h3>
-            <p data-i18n="beta.3.d">图片 / 图生图 / 视频都作为后台任务；ComfyUI（SDXL、Wan 2.1、可选 Chroma）或 OpenAI 兼容四类接口；产物防覆盖。</p>
+            <h3 data-i18n="beta.3.t">媒体休眠与守护</h3>
+            <p data-i18n="beta.3.d">媒体生成与语音朗读；MEDIA_SLEEP_LLM 仅在空闲时卸载本地模型，忙时跳过并提示，媒体结束或主动对话后恢复，避免与模型请求互相打断。</p>
           </div>
           <div class="beta-card">
             <span class="k">04</span>
-            <h3 data-i18n="beta.4.t">语音朗读</h3>
-            <p data-i18n="beta.4.d">speech-swift（CosyVoice3）、OpenAI 兼容 TTS、macOS say；每条回复可朗读，可自动朗读，音频缓存。</p>
+            <h3 data-i18n="beta.4.t">权限与执行</h3>
+            <p data-i18n="beta.4.d">v1.0.4 没有代码执行和全文件访问；新增 run_bash / run_python（Windows 用 run_cmd）与全文件访问等六个默认关闭的开关；web_fetch 与 MCP 仍为 BETA、默认关。</p>
           </div>
           <div class="beta-card">
             <span class="k">05</span>
-            <h3 data-i18n="beta.5.t">权限与平台</h3>
-            <p data-i18n="beta.5.d">v1.0.4 没有代码执行和全文件访问；Beta 增加 run_bash / run_python（Windows 用 run_cmd），并把它们放进六个默认关闭的开关。只读命令白名单降噪；web_fetch 与 MCP 也默认关。</p>
+            <h3 data-i18n="beta.5.t">更稳的收尾</h3>
+            <p data-i18n="beta.5.d">258 处静默异常改为写入 logs/swallowed.jsonl（限流、脱敏、轮转）；MCP 与后台任务退出统一回收；记忆、历史、后端边界都有回归测试。</p>
           </div>
           <div class="beta-card">
             <span class="k">06</span>
-            <h3 data-i18n="beta.6.t">细节与维护</h3>
-            <p data-i18n="beta.6.d">每个会话有独立文件夹，上传默认进 workspace/sessions/&lt;sid&gt;/uploads/；任务页可一键清理缓存。</p>
+            <h3 data-i18n="beta.6.t">关窗与细节</h3>
+            <p data-i18n="beta.6.d">macOS 默认关窗转后台，Windows/Linux 默认退出，可在设置里自行切换；单实例锁避免重复进程；真正退出用 Cmd+Q 并确认；仍保留会话独立文件夹与缓存清理（BETA）。</p>
           </div>
         </div>
         <p class="beta-extra" data-i18n="beta.extra">另外：内置 skill 从 6 个增加到 14 个，新增后台任务、安全执行、写 skill、结构化文档、联网检索、记忆卫生和两类续写方法论。</p>
@@ -475,12 +480,12 @@
       </div>
 
       <div class="band" style="margin-top:56px">
-        <h2 data-i18n="beta.cta.title">准备好试 BETA 了吗？</h2>
-        <p data-i18n="beta.cta.sub">预发布版本，接口与行为可能继续调整。</p>
+        <h2 data-i18n="beta.cta.title">准备好试 v1.0.5 预发布了吗？</h2>
+        <p data-i18n="beta.cta.sub">预发布版本：接口与行为仍可能微调，确认稳定后会转为正式版。</p>
         <div class="cta" style="justify-content:center">
-          <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.5-BETA_media_enabled/LocalHarnessv1.0.5-BETA_media_enabled.zip" download>
+          <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.5/LocalHarnessv1.0.5.zip" download>
             <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
-            <span data-i18n="beta.download">下载 BETA 包</span>
+            <span data-i18n="beta.download">下载 v1.0.5 预发布包</span>
           </a>
           <button class="btn btn-ghost" type="button" data-back-home data-i18n="beta.backHome">返回首页</button>
         </div>
@@ -508,7 +513,7 @@
       "cta.download": "下载 ZIP",
       "cta.github": "GitHub 仓库",
       "cta.github2": "查看 GitHub",
-      "cta.beta": "看看 BETA 版",
+      "cta.beta": "看看 v1.0.5 预发布",
       "meta.local": "<b>本地优先</b> 数据只在本机",
       "meta.license": "<b>AGPL-3.0</b> 开源",
       "feat.title": "为隐私而设计，为顺手而打磨",
@@ -535,29 +540,32 @@
       "steps.3.d": "在「设置」页填本地或云端模型的地址与密钥即可开始对话。",
       "band.title": "准备好开始了吗？",
       "band.sub": "下载源码自己构建，或先去 GitHub 了解项目细节",
-      "beta.pageTitle": "BETA · Local Harness — 从 v1.0.4 到 v1.0.5",
+      "beta.pageTitle": "Local Harness v1.0.5 预发布 — 从 v1.0.4 到 v1.0.5",
       "beta.back": "返回首页",
       "beta.backHome": "返回首页",
-      "beta.title": "v1.0.5-BETA",
-      "beta.lead": "新增任务页、长期记忆 v2、媒体生成与语音朗读；代码执行、平台支持和内置 skill 也得到了扩展",
+      "beta.title": "v1.0.5",
+      "beta.lead": "任务、记忆与历史回查转正，新增后端控制台与关窗转后台；静默异常可审计，单实例防重复进程",
       "beta.compare.title": "和 v1.0.4 比，多了什么",
-      "beta.compare.sub": "丰富而不失安全",
+      "beta.compare.sub": "稳与全，且守得住",
       "beta.cmp.aspect": "方面",
       "beta.cmp.ui.a": "界面",
       "beta.cmp.ui.old": "对话 / 技能 / 设置 / 日志",
-      "beta.cmp.ui.new": "新增「任务」页，共 5 个",
+      "beta.cmp.ui.new": "新增「任务」页与设置「后端」子页，共 5 个页签",
       "beta.cmp.task.a": "后台任务",
       "beta.cmp.task.old": "无",
-      "beta.cmp.task.new": "子代理 / 命令 / 媒体，可取消、超时可调",
-      "beta.cmp.mem.a": "长期记忆",
+      "beta.cmp.task.new": "子代理 / 命令 / 媒体；结果持久化、写回发起会话、可取消、超时可调",
+      "beta.cmp.mem.a": "记忆与历史",
       "beta.cmp.mem.old": "无",
-      "beta.cmp.mem.new": "main / project / topic，搜索、回收站",
+      "beta.cmp.mem.new": "main / project / topic；历史会话只读回查",
+      "beta.cmp.backend.a": "后端与模型",
+      "beta.cmp.backend.old": "无",
+      "beta.cmp.backend.new": "ComfyUI / LM Studio / TTS 控制台：探活、模型清单、启停、休眠与唤醒",
       "beta.cmp.media.a": "媒体与语音",
       "beta.cmp.media.old": "只能看图、视频抽帧",
-      "beta.cmp.media.new": "生图 / 图生图 / 视频；三种语音引擎",
+      "beta.cmp.media.new": "生图 / 图生图 / 视频；三种语音引擎；媒体休眠守卫",
       "beta.cmp.perm.a": "权限与出网",
       "beta.cmp.perm.old": "无权限开关；出网仅 ask_cloud",
-      "beta.cmp.perm.new": "6 个开关；新增 web_fetch、MCP、全文件访问",
+      "beta.cmp.perm.new": "6 个开关；新增 web_fetch、MCP、全文件访问（BETA，默认关）",
       "beta.cmp.skill.a": "内置 skill",
       "beta.cmp.skill.old": "6 个",
       "beta.cmp.skill.new": "14 个（新增 8 个）",
@@ -566,18 +574,18 @@
       "beta.cmp.platform.new": "增加 run_bash / run_python；Windows 用 run_cmd",
       "beta.sec.title": "重点更新",
       "beta.sec.sub": "六个方面，按对日常使用的影响排序",
-      "beta.1.t": "任务与后台",
-      "beta.1.d": "子代理、纯命令、媒体三类后台任务都立即返回；任务页约 1 秒自动刷新，可取消，超时在设置里自己定。",
-      "beta.2.t": "长期记忆 v2",
-      "beta.2.d": "main 每轮注入，project / topic 按需加载；写入可逐条确认或进待批准队列；支持搜索、来源筛选、回收站与沉睡归档。",
-      "beta.3.t": "媒体生成",
-      "beta.3.d": "图片 / 图生图 / 视频都作为后台任务；ComfyUI（SDXL、Wan 2.1、可选 Chroma）或 OpenAI 兼容四类接口；产物防覆盖。",
-      "beta.4.t": "语音朗读",
-      "beta.4.d": "speech-swift（CosyVoice3）、OpenAI 兼容 TTS、macOS say；每条回复可朗读，可自动朗读，音频缓存。",
-      "beta.5.t": "权限与平台",
-      "beta.5.d": "v1.0.4 没有代码执行和全文件访问；Beta 增加 run_bash / run_python（Windows 用 run_cmd），并把它们放进六个默认关闭的开关。只读命令白名单降噪；web_fetch 与 MCP 也默认关。",
-      "beta.6.t": "细节与维护",
-      "beta.6.d": "每个会话有独立文件夹，上传默认进 workspace/sessions/<sid>/uploads/；任务页可一键清理缓存。",
+      "beta.1.t": "任务、记忆与历史",
+      "beta.1.d": "后台结果持久化并按发起会话投递（切会话不串台，模型不在时先落盘）；记忆原子写入、待批准去重限流；历史回查与 SQLite/JSONL 自动对账。全部不再标 BETA。",
+      "beta.2.t": "后端控制台",
+      "beta.2.d": "设置 → 后端：查看 ComfyUI / LM Studio / TTS 的运行状态与已装模型，复制该填到哪个字段，按声明命令启停、释放内存、看日志。",
+      "beta.3.t": "媒体休眠与守护",
+      "beta.3.d": "媒体生成与语音朗读；MEDIA_SLEEP_LLM 仅在空闲时卸载本地模型，忙时跳过并提示，媒体结束或主动对话后恢复，避免与模型请求互相打断。",
+      "beta.4.t": "权限与执行",
+      "beta.4.d": "v1.0.4 没有代码执行和全文件访问；新增 run_bash / run_python（Windows 用 run_cmd）与全文件访问等六个默认关闭的开关；web_fetch 与 MCP 仍为 BETA、默认关。",
+      "beta.5.t": "更稳的收尾",
+      "beta.5.d": "258 处静默异常改为写入 logs/swallowed.jsonl（限流、脱敏、轮转）；MCP 与后台任务退出统一回收；记忆、历史、后端边界都有回归测试。",
+      "beta.6.t": "关窗与细节",
+      "beta.6.d": "macOS 默认关窗转后台，Windows/Linux 默认退出，可在设置里自行切换；单实例锁避免重复进程；真正退出用 Cmd+Q 并确认；仍保留会话独立文件夹与缓存清理（BETA）。",
       "beta.extra": "另外：内置 skill 从 6 个增加到 14 个，新增后台任务、安全执行、写 skill、结构化文档、联网检索、记忆卫生和两类续写方法论。",
       "beta.try.title": "从 v1.0.4 升级",
       "beta.try.sub": "替换程序文件即可，.env 与 data/ 不动",
@@ -587,11 +595,11 @@
       "beta.step.2.d": "8 个新 skill 不会自动补装；运行一次 <code>install_skills.py</code>。",
       "beta.step.3.t": "了解迁移",
       "beta.step.3.d": "旧上传文件不自动搬家；如果你用过更早的 BETA，旧 <code>MEMORY.md</code> 会在首次启动时自动迁移。",
-      "beta.cta.title": "准备好试 BETA 了吗？",
-      "beta.cta.sub": "预发布版本，接口与行为可能继续调整。",
-      "beta.download": "下载 BETA 包",
+      "beta.cta.title": "准备好试 v1.0.5 预发布了吗？",
+      "beta.cta.sub": "预发布版本：接口与行为仍可能微调，确认稳定后会转为正式版。",
+      "beta.download": "下载 v1.0.5 预发布包",
       "beta.release": "Release 说明",
-      "beta.note": "预发布版本，接口与行为可能继续调整；稳定版仍以下载页为准",
+      "beta.note": "预发布版本：接口与行为仍可能微调，确认稳定后会转为正式版；正式版下载仍以下载页为准",
       "footer": "Local Harness · 以 <a href=\"https://www.gnu.org/licenses/agpl-3.0.html\" target=\"_blank\" rel=\"noopener\">GNU AGPL-3.0</a> 开源 · <a href=\"https://github.com/H8rjgcwy74-lgtm/LocalHarness\" target=\"_blank\" rel=\"noopener\">GitHub</a>"
     },
     en: {
@@ -603,7 +611,7 @@
       "cta.download": "Download ZIP",
       "cta.github": "GitHub repo",
       "cta.github2": "View on GitHub",
-      "cta.beta": "See the BETA",
+      "cta.beta": "See v1.0.5 pre-release",
       "meta.local": "<b>Local-first</b> data stays on your machine",
       "meta.license": "<b>AGPL-3.0</b> open source",
       "feat.title": "Designed for privacy, polished for daily use",
@@ -630,29 +638,32 @@
       "steps.3.d": "In Settings, enter the URL and key of a local or cloud model, then start chatting.",
       "band.title": "Ready to start?",
       "band.sub": "Build from source, or read the project details on GitHub",
-      "beta.pageTitle": "BETA · Local Harness — From v1.0.4 to v1.0.5",
+      "beta.pageTitle": "Local Harness v1.0.5 pre-release — From v1.0.4 to v1.0.5",
       "beta.back": "Back to home",
       "beta.backHome": "Back to home",
-      "beta.title": "v1.0.5-BETA",
-      "beta.lead": "New Tasks tab, long-term memory v2, media generation and read-aloud voice; code execution, platform support and built-in skills are expanded too",
+      "beta.title": "v1.0.5",
+      "beta.lead": "Tasks, memory and history lookup leave beta; a new Backends console and close-to-background arrive, with audited swallowed errors and a single-instance lock",
       "beta.compare.title": "What changed since v1.0.4",
-      "beta.compare.sub": "Richer, without compromising safety",
+      "beta.compare.sub": "Steadier and broader, without losing the guardrails",
       "beta.cmp.aspect": "Area",
       "beta.cmp.ui.a": "Interface",
       "beta.cmp.ui.old": "Chat / Skills / Settings / Logs",
-      "beta.cmp.ui.new": "New Tasks tab (five total)",
+      "beta.cmp.ui.new": "New Tasks tab and a Backends settings page (five tabs total)",
       "beta.cmp.task.a": "Background tasks",
       "beta.cmp.task.old": "None",
-      "beta.cmp.task.new": "Child agent / job / media; cancellable, configurable timeouts",
-      "beta.cmp.mem.a": "Long-term memory",
+      "beta.cmp.task.new": "Child agent / job / media; persisted results return to the originating session, cancellable, configurable timeouts",
+      "beta.cmp.mem.a": "Memory & history",
       "beta.cmp.mem.old": "None",
-      "beta.cmp.mem.new": "main / project / topic; search, trash",
+      "beta.cmp.mem.new": "main / project / topic; read-only history lookup",
+      "beta.cmp.backend.a": "Backends & models",
+      "beta.cmp.backend.old": "None",
+      "beta.cmp.backend.new": "ComfyUI / LM Studio / TTS console: probing, model inventory, start/stop, sleep & wake",
       "beta.cmp.media.a": "Media and voice",
       "beta.cmp.media.old": "View images, sample video",
-      "beta.cmp.media.new": "Image / image-to-image / video; three speech engines",
+      "beta.cmp.media.new": "Image / image-to-image / video; three speech engines; media sleep guard",
       "beta.cmp.perm.a": "Permissions and egress",
       "beta.cmp.perm.old": "No permission switches; only ask_cloud egress",
-      "beta.cmp.perm.new": "6 switches; adds web_fetch, MCP, full file access",
+      "beta.cmp.perm.new": "6 switches; adds web_fetch, MCP, full file access (BETA, off by default)",
       "beta.cmp.skill.a": "Built-in skills",
       "beta.cmp.skill.old": "6",
       "beta.cmp.skill.new": "14 (8 new)",
@@ -661,18 +672,18 @@
       "beta.cmp.platform.new": "Adds run_bash / run_python; run_cmd on Windows",
       "beta.sec.title": "Highlights",
       "beta.sec.sub": "Six areas, ordered by day-to-day impact",
-      "beta.1.t": "Tasks and background",
-      "beta.1.d": "Child agents, plain jobs and media all return immediately; the Tasks tab refreshes about every second, cancels cleanly, and timeouts are yours to set.",
-      "beta.2.t": "Long-term memory v2",
-      "beta.2.d": "main is injected every turn; project / topic load on demand. Writes can be confirmed one by one or queued for approval, with search, source filters, trash and dormant-file archiving.",
-      "beta.3.t": "Media generation",
-      "beta.3.d": "Image, image-to-image and video run as background tasks via ComfyUI (SDXL, Wan 2.1, optional Chroma) or an OpenAI-compatible endpoint for all four kinds; outputs never overwrite.",
-      "beta.4.t": "Read-aloud voice",
-      "beta.4.d": "speech-swift (CosyVoice3), OpenAI-compatible TTS and macOS say; read any reply on demand or automatically, with cached audio.",
-      "beta.5.t": "Permissions and platform",
-      "beta.5.d": "v1.0.4 had no code execution or full file access; the beta adds run_bash / run_python (run_cmd on Windows) behind six switches, all off by default. A read-only command allowlist cuts noise; web_fetch and MCP are also off.",
-      "beta.6.t": "Details and upkeep",
-      "beta.6.d": "Every session gets its own folder and uploads default to workspace/sessions/<sid>/uploads/; the Tasks tab clears caches in one click.",
+      "beta.1.t": "Tasks, memory and history",
+      "beta.1.d": "Background results persist and return to the session that submitted them (no cross-session leaks; written to the session first if the model is offline); memory writes are atomic with deduped approvals; history lookup reconciles SQLite with JSONL. No longer marked BETA.",
+      "beta.2.t": "Backends console",
+      "beta.2.d": "Settings → Backends: see ComfyUI / LM Studio / TTS state and installed models, copy the exact field to paste a name into, and start, stop, free memory or open logs with declared commands.",
+      "beta.3.t": "Media sleep & guardrails",
+      "beta.3.d": "Media generation and read-aloud; MEDIA_SLEEP_LLM unloads the local model only when truly idle, skips with a notice while busy, and resumes after media ends or when you chat, so model turns and media never fight over memory.",
+      "beta.4.t": "Permissions & execution",
+      "beta.4.d": "v1.0.4 had no code execution or full file access; adds run_bash / run_python (run_cmd on Windows) and full file access behind six switches, all off by default; web_fetch and MCP remain BETA and off.",
+      "beta.5.t": "Steadier finish",
+      "beta.5.d": "258 silent exception handlers now write to logs/swallowed.jsonl (rate-limited, redacted, rotated); MCP servers and background tasks are cleaned up on quit; memory, history and backend edges have regression tests.",
+      "beta.6.t": "Close & details",
+      "beta.6.d": "macOS defaults to staying in the background while Windows/Linux quit on close, switchable in Settings; a single-instance lock stops duplicate processes; Cmd+Q really quits after confirmation; per-session folders and cache cleanup (BETA) remain.",
       "beta.extra": "Also: built-in skills grew from 6 to 14, adding background tasks, safe execution, skill authoring, structured documents, web research, memory hygiene and two long-form writing methods.",
       "beta.try.title": "Upgrading from v1.0.4",
       "beta.try.sub": "Replace the program files; .env and data/ stay untouched",
@@ -682,11 +693,11 @@
       "beta.step.2.d": "The 8 new skills do not install automatically; run <code>install_skills.py</code> once.",
       "beta.step.3.t": "Know the migrations",
       "beta.step.3.d": "Existing uploads are not moved automatically. If you used an earlier BETA, an old <code>MEMORY.md</code> migrates on first launch.",
-      "beta.cta.title": "Ready to try the BETA?",
-      "beta.cta.sub": "Pre-release: APIs and behavior may still change.",
-      "beta.download": "Download BETA",
+      "beta.cta.title": "Ready to try the v1.0.5 pre-release?",
+      "beta.cta.sub": "Pre-release: APIs and behavior may still change before promotion.",
+      "beta.download": "Download v1.0.5 pre-release",
       "beta.release": "Release notes",
-      "beta.note": "Pre-release: APIs and behavior may still change. The stable build remains the default download.",
+      "beta.note": "Pre-release: APIs and behavior may still change before promotion; the stable build remains the default download",
       "footer": "Local Harness · open source under <a href=\"https://www.gnu.org/licenses/agpl-3.0.html\" target=\"_blank\" rel=\"noopener\">GNU AGPL-3.0</a> · <a href=\"https://github.com/H8rjgcwy74-lgtm/LocalHarness\" target=\"_blank\" rel=\"noopener\">GitHub</a>"
     }
   };
