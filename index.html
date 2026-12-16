@@ -399,7 +399,7 @@
             <tr>
               <td data-i18n="beta.cmp.perm.a">权限与出网</td>
               <td data-i18n="beta.cmp.perm.old">无权限开关；出网仅 ask_cloud</td>
-              <td data-i18n="beta.cmp.perm.new">6 个开关；新增 web_fetch、MCP、全文件访问（BETA，默认关）</td>
+              <td data-i18n="beta.cmp.perm.new">6 个开关；新增 web_fetch、MCP、全文件访问（默认关，MCP 为 BETA）</td>
             </tr>
             <tr>
               <td data-i18n="beta.cmp.skill.a">内置 skill</td>
@@ -439,7 +439,7 @@
           <div class="beta-card">
             <span class="k">04</span>
             <h3 data-i18n="beta.4.t">权限与执行</h3>
-            <p data-i18n="beta.4.d">v1.0.4 没有代码执行和全文件访问；新增 run_bash / run_python（Windows 用 run_cmd）与全文件访问等六个默认关闭的开关；web_fetch 与 MCP 仍为 BETA、默认关。</p>
+            <p data-i18n="beta.4.d">v1.0.4 没有代码执行和全文件访问；新增 run_bash / run_python（Windows 用 run_cmd）与全文件访问等六个默认关闭的开关；web_fetch 与 MCP 默认关（MCP 仍为 BETA）。</p>
           </div>
           <div class="beta-card">
             <span class="k">05</span>
@@ -565,7 +565,7 @@
       "beta.cmp.media.new": "生图 / 图生图 / 视频；三种语音引擎；媒体休眠守卫",
       "beta.cmp.perm.a": "权限与出网",
       "beta.cmp.perm.old": "无权限开关；出网仅 ask_cloud",
-      "beta.cmp.perm.new": "6 个开关；新增 web_fetch、MCP、全文件访问（BETA，默认关）",
+      "beta.cmp.perm.new": "6 个开关；新增 web_fetch、MCP、全文件访问（默认关，MCP 为 BETA）",
       "beta.cmp.skill.a": "内置 skill",
       "beta.cmp.skill.old": "6 个",
       "beta.cmp.skill.new": "14 个（新增 8 个）",
@@ -581,7 +581,7 @@
       "beta.3.t": "媒体休眠与守护",
       "beta.3.d": "媒体生成与语音朗读；MEDIA_SLEEP_LLM 仅在空闲时卸载本地模型，忙时跳过并提示，媒体结束或主动对话后恢复，避免与模型请求互相打断。",
       "beta.4.t": "权限与执行",
-      "beta.4.d": "v1.0.4 没有代码执行和全文件访问；新增 run_bash / run_python（Windows 用 run_cmd）与全文件访问等六个默认关闭的开关；web_fetch 与 MCP 仍为 BETA、默认关。",
+      "beta.4.d": "v1.0.4 没有代码执行和全文件访问；新增 run_bash / run_python（Windows 用 run_cmd）与全文件访问等六个默认关闭的开关；web_fetch 与 MCP 默认关（MCP 仍为 BETA）。",
       "beta.5.t": "更稳的收尾",
       "beta.5.d": "258 处静默异常改为写入 logs/swallowed.jsonl（限流、脱敏、轮转）；MCP 与后台任务退出统一回收；记忆、历史、后端边界都有回归测试。",
       "beta.6.t": "关窗与细节",
@@ -663,7 +663,7 @@
       "beta.cmp.media.new": "Image / image-to-image / video; three speech engines; media sleep guard",
       "beta.cmp.perm.a": "Permissions and egress",
       "beta.cmp.perm.old": "No permission switches; only ask_cloud egress",
-      "beta.cmp.perm.new": "6 switches; adds web_fetch, MCP, full file access (BETA, off by default)",
+      "beta.cmp.perm.new": "6 switches; adds web_fetch, MCP, full file access (off by default; MCP is BETA)",
       "beta.cmp.skill.a": "Built-in skills",
       "beta.cmp.skill.old": "6",
       "beta.cmp.skill.new": "14 (8 new)",
@@ -679,7 +679,7 @@
       "beta.3.t": "Media sleep & guardrails",
       "beta.3.d": "Media generation and read-aloud; MEDIA_SLEEP_LLM unloads the local model only when truly idle, skips with a notice while busy, and resumes after media ends or when you chat, so model turns and media never fight over memory.",
       "beta.4.t": "Permissions & execution",
-      "beta.4.d": "v1.0.4 had no code execution or full file access; adds run_bash / run_python (run_cmd on Windows) and full file access behind six switches, all off by default; web_fetch and MCP remain BETA and off.",
+      "beta.4.d": "v1.0.4 had no code execution or full file access; adds run_bash / run_python (run_cmd on Windows) and full file access behind six switches, all off by default; web_fetch and MCP are off by default (MCP remains BETA).",
       "beta.5.t": "Steadier finish",
       "beta.5.d": "258 silent exception handlers now write to logs/swallowed.jsonl (rate-limited, redacted, rotated); MCP servers and background tasks are cleaned up on quit; memory, history and backend edges have regression tests.",
       "beta.6.t": "Close & details",
