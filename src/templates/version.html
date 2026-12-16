@@ -1,0 +1,172 @@
+<body>
+<header class="beta-hero">
+  <div class="topnav split">
+    <div class="wrap">
+      <a class="back-link" href="{{HOME_URL}}"><span class="ar" aria-hidden="true">←</span><span>{{beta.back}}</span></a>
+      <nav class="lang-switch" role="group" aria-label="{{lang_group}}">
+        <a href="/v1.0.5/" hreflang="zh-CN" lang="zh-CN" class="{{ZH_ACTIVE}}">中文</a>
+        <a href="/en/v1.0.5/" hreflang="en" lang="en" class="{{EN_ACTIVE}}">EN</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap beta-hero-inner">
+    <div class="beta-kicker">PRE-RELEASE · v1.0.5</div>
+    <h1>{{beta.title}}</h1>
+    <div class="tag">{{beta.lead}}</div>
+    <div class="cta">
+      <a class="btn btn-primary" href="{{PRE_DOWNLOAD_URL}}" download>
+        <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
+        <span>{{beta.download}}</span>
+      </a>
+      <a class="btn btn-ghost" href="{{RELEASE_URL}}" target="_blank" rel="noopener">
+        <span>{{beta.release}}</span>
+      </a>
+    </div>
+    <p class="beta-warning">{{beta.note}}</p>
+  </div>
+</header>
+
+<section class="beta-body">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>{{beta.compare.title}}</h2>
+      <p>{{beta.compare.sub}}</p>
+    </div>
+    <div class="beta-table-wrap">
+      <table class="beta-table">
+        <thead>
+          <tr>
+            <th>{{beta.cmp.aspect}}</th>
+            <th>v1.0.4</th>
+            <th>v1.0.5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{beta.cmp.ui.a}}</td>
+            <td>{{beta.cmp.ui.old}}</td>
+            <td>{{beta.cmp.ui.new}}</td>
+          </tr>
+          <tr>
+            <td>{{beta.cmp.task.a}}</td>
+            <td>{{beta.cmp.task.old}}</td>
+            <td>{{beta.cmp.task.new}}</td>
+          </tr>
+          <tr>
+            <td>{{beta.cmp.mem.a}}</td>
+            <td>{{beta.cmp.mem.old}}</td>
+            <td>{{beta.cmp.mem.new}}</td>
+          </tr>
+          <tr>
+            <td>{{beta.cmp.backend.a}}</td>
+            <td>{{beta.cmp.backend.old}}</td>
+            <td>{{beta.cmp.backend.new}}</td>
+          </tr>
+          <tr>
+            <td>{{beta.cmp.media.a}}</td>
+            <td>{{beta.cmp.media.old}}</td>
+            <td>{{beta.cmp.media.new}}</td>
+          </tr>
+          <tr>
+            <td>{{beta.cmp.perm.a}}</td>
+            <td>{{beta.cmp.perm.old}}</td>
+            <td>{{beta.cmp.perm.new}}</td>
+          </tr>
+          <tr>
+            <td>{{beta.cmp.skill.a}}</td>
+            <td>{{beta.cmp.skill.old}}</td>
+            <td>{{beta.cmp.skill.new}}</td>
+          </tr>
+          <tr>
+            <td>{{beta.cmp.platform.a}}</td>
+            <td>{{beta.cmp.platform.old}}</td>
+            <td>{{beta.cmp.platform.new}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="beta-try">
+      <div class="sec-h">
+        <h2>{{beta.sec.title}}</h2>
+        <p>{{beta.sec.sub}}</p>
+      </div>
+      <div class="beta-grid">
+        <div class="beta-card">
+          <span class="k">01</span>
+          <h3>{{beta.1.t}}</h3>
+          <p>{{beta.1.d}}</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">02</span>
+          <h3>{{beta.2.t}}</h3>
+          <p>{{beta.2.d}}</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">03</span>
+          <h3>{{beta.3.t}}</h3>
+          <p>{{beta.3.d}}</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">04</span>
+          <h3>{{beta.4.t}}</h3>
+          <p>{{beta.4.d}}</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">05</span>
+          <h3>{{beta.5.t}}</h3>
+          <p>{{beta.5.d}}</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">06</span>
+          <h3>{{beta.6.t}}</h3>
+          <p>{{beta.6.d}}</p>
+        </div>
+      </div>
+      <p class="beta-extra">{{beta.extra}}</p>
+    </div>
+
+    <div class="beta-try">
+      <div class="sec-h">
+        <h2>{{beta.try.title}}</h2>
+        <p>{{beta.try.sub}}</p>
+      </div>
+      <div class="step-row">
+        <div class="step">
+          <div class="n">1</div>
+          <h4>{{beta.step.1.t}}</h4>
+          <p>{{beta.step.1.d}}</p>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <h4>{{beta.step.2.t}}</h4>
+          <p>{{!beta.step.2.d}}</p>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <h4>{{beta.step.3.t}}</h4>
+          <p>{{!beta.step.3.d}}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band" style="margin-top:56px">
+      <h2>{{beta.cta.title}}</h2>
+      <p>{{beta.cta.sub}}</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn btn-primary" href="{{PRE_DOWNLOAD_URL}}" download>
+          <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
+          <span>{{beta.download}}</span>
+        </a>
+        <a class="btn btn-ghost" href="{{HOME_URL}}">{{beta.backHome}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="beta-footer">
+  <div class="wrap">{{!footer}}</div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
