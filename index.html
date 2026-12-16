@@ -399,7 +399,7 @@
             <tr>
               <td data-i18n="beta.cmp.perm.a">权限与出网</td>
               <td data-i18n="beta.cmp.perm.old">无权限开关；出网仅 ask_cloud</td>
-              <td data-i18n="beta.cmp.perm.new">6 个开关；新增 web_fetch、MCP、全文件访问（默认关，MCP 为 BETA）</td>
+              <td data-i18n="beta.cmp.perm.new">6 个开关；新增 web_fetch、MCP、全文件访问（默认关）</td>
             </tr>
             <tr>
               <td data-i18n="beta.cmp.skill.a">内置 skill</td>
@@ -424,7 +424,7 @@
           <div class="beta-card">
             <span class="k">01</span>
             <h3 data-i18n="beta.1.t">任务、记忆与历史</h3>
-            <p data-i18n="beta.1.d">后台结果持久化并按发起会话投递（切会话不串台，模型不在时先落盘）；记忆原子写入、待批准去重限流；历史回查与 SQLite/JSONL 自动对账。全部不再标 BETA。</p>
+            <p data-i18n="beta.1.d">后台结果持久化并按发起会话投递（切会话不串台，模型不在时先落盘）；记忆原子写入、待批准去重限流；历史回查与 SQLite/JSONL 自动对账。</p>
           </div>
           <div class="beta-card">
             <span class="k">02</span>
@@ -439,7 +439,7 @@
           <div class="beta-card">
             <span class="k">04</span>
             <h3 data-i18n="beta.4.t">权限与执行</h3>
-            <p data-i18n="beta.4.d">v1.0.4 没有代码执行和全文件访问；新增 run_bash / run_python（Windows 用 run_cmd）与全文件访问等六个默认关闭的开关；web_fetch 与 MCP 默认关（MCP 仍为 BETA）。</p>
+            <p data-i18n="beta.4.d">v1.0.4 没有代码执行和全文件访问；新增 run_bash / run_python（Windows 用 run_cmd）与全文件访问等六个默认关闭的开关；web_fetch 与 MCP 默认关。</p>
           </div>
           <div class="beta-card">
             <span class="k">05</span>
@@ -449,7 +449,7 @@
           <div class="beta-card">
             <span class="k">06</span>
             <h3 data-i18n="beta.6.t">关窗与细节</h3>
-            <p data-i18n="beta.6.d">macOS 默认关窗转后台，Windows/Linux 默认退出，可在设置里自行切换；单实例锁避免重复进程；真正退出用 Cmd+Q 并确认；仍保留会话独立文件夹与缓存清理（BETA）。</p>
+            <p data-i18n="beta.6.d">macOS 默认关窗转后台，Windows/Linux 默认退出，可在设置里自行切换；单实例锁避免重复进程；真正退出用 Cmd+Q 并确认；仍保留会话独立文件夹与缓存清理。</p>
           </div>
         </div>
         <p class="beta-extra" data-i18n="beta.extra">另外：内置 skill 从 6 个增加到 14 个，新增后台任务、安全执行、写 skill、结构化文档、联网检索、记忆卫生和两类续写方法论。</p>
@@ -474,7 +474,7 @@
           <div class="step">
             <div class="n">3</div>
             <h4 data-i18n="beta.step.3.t">了解迁移</h4>
-            <p data-i18n-html="beta.step.3.d">旧上传文件不自动搬家；如果你用过更早的 BETA，旧 <code>MEMORY.md</code> 会在首次启动时自动迁移。</p>
+            <p data-i18n-html="beta.step.3.d">旧上传文件不自动搬家；如果你用过更早的测试版，旧 <code>MEMORY.md</code> 会在首次启动时自动迁移。</p>
           </div>
         </div>
       </div>
@@ -565,7 +565,7 @@
       "beta.cmp.media.new": "生图 / 图生图 / 视频；三种语音引擎；媒体休眠守卫",
       "beta.cmp.perm.a": "权限与出网",
       "beta.cmp.perm.old": "无权限开关；出网仅 ask_cloud",
-      "beta.cmp.perm.new": "6 个开关；新增 web_fetch、MCP、全文件访问（默认关，MCP 为 BETA）",
+      "beta.cmp.perm.new": "6 个开关；新增 web_fetch、MCP、全文件访问（默认关）",
       "beta.cmp.skill.a": "内置 skill",
       "beta.cmp.skill.old": "6 个",
       "beta.cmp.skill.new": "14 个（新增 8 个）",
@@ -575,17 +575,17 @@
       "beta.sec.title": "重点更新",
       "beta.sec.sub": "六个方面，按对日常使用的影响排序",
       "beta.1.t": "任务、记忆与历史",
-      "beta.1.d": "后台结果持久化并按发起会话投递（切会话不串台，模型不在时先落盘）；记忆原子写入、待批准去重限流；历史回查与 SQLite/JSONL 自动对账。全部不再标 BETA。",
+      "beta.1.d": "后台结果持久化并按发起会话投递（切会话不串台，模型不在时先落盘）；记忆原子写入、待批准去重限流；历史回查与 SQLite/JSONL 自动对账。",
       "beta.2.t": "后端控制台",
       "beta.2.d": "设置 → 后端：查看 ComfyUI / LM Studio / TTS 的运行状态与已装模型，复制该填到哪个字段，按声明命令启停、释放内存、看日志。",
       "beta.3.t": "媒体休眠与守护",
       "beta.3.d": "媒体生成与语音朗读；MEDIA_SLEEP_LLM 仅在空闲时卸载本地模型，忙时跳过并提示，媒体结束或主动对话后恢复，避免与模型请求互相打断。",
       "beta.4.t": "权限与执行",
-      "beta.4.d": "v1.0.4 没有代码执行和全文件访问；新增 run_bash / run_python（Windows 用 run_cmd）与全文件访问等六个默认关闭的开关；web_fetch 与 MCP 默认关（MCP 仍为 BETA）。",
+      "beta.4.d": "v1.0.4 没有代码执行和全文件访问；新增 run_bash / run_python（Windows 用 run_cmd）与全文件访问等六个默认关闭的开关；web_fetch 与 MCP 默认关。",
       "beta.5.t": "更稳的收尾",
       "beta.5.d": "258 处静默异常改为写入 logs/swallowed.jsonl（限流、脱敏、轮转）；MCP 与后台任务退出统一回收；记忆、历史、后端边界都有回归测试。",
       "beta.6.t": "关窗与细节",
-      "beta.6.d": "macOS 默认关窗转后台，Windows/Linux 默认退出，可在设置里自行切换；单实例锁避免重复进程；真正退出用 Cmd+Q 并确认；仍保留会话独立文件夹与缓存清理（BETA）。",
+      "beta.6.d": "macOS 默认关窗转后台，Windows/Linux 默认退出，可在设置里自行切换；单实例锁避免重复进程；真正退出用 Cmd+Q 并确认；仍保留会话独立文件夹与缓存清理。",
       "beta.extra": "另外：内置 skill 从 6 个增加到 14 个，新增后台任务、安全执行、写 skill、结构化文档、联网检索、记忆卫生和两类续写方法论。",
       "beta.try.title": "从 v1.0.4 升级",
       "beta.try.sub": "替换程序文件即可，.env 与 data/ 不动",
@@ -594,7 +594,7 @@
       "beta.step.2.t": "重装内置 skill",
       "beta.step.2.d": "8 个新 skill 不会自动补装；运行一次 <code>install_skills.py</code>。",
       "beta.step.3.t": "了解迁移",
-      "beta.step.3.d": "旧上传文件不自动搬家；如果你用过更早的 BETA，旧 <code>MEMORY.md</code> 会在首次启动时自动迁移。",
+      "beta.step.3.d": "旧上传文件不自动搬家；如果你用过更早的测试版，旧 <code>MEMORY.md</code> 会在首次启动时自动迁移。",
       "beta.cta.title": "准备好试 v1.0.5 预发布了吗？",
       "beta.cta.sub": "预发布版本：接口与行为仍可能微调，确认稳定后会转为正式版。",
       "beta.download": "下载 v1.0.5 预发布包",
@@ -663,7 +663,7 @@
       "beta.cmp.media.new": "Image / image-to-image / video; three speech engines; media sleep guard",
       "beta.cmp.perm.a": "Permissions and egress",
       "beta.cmp.perm.old": "No permission switches; only ask_cloud egress",
-      "beta.cmp.perm.new": "6 switches; adds web_fetch, MCP, full file access (off by default; MCP is BETA)",
+      "beta.cmp.perm.new": "6 switches; adds web_fetch, MCP, full file access (off by default)",
       "beta.cmp.skill.a": "Built-in skills",
       "beta.cmp.skill.old": "6",
       "beta.cmp.skill.new": "14 (8 new)",
@@ -673,17 +673,17 @@
       "beta.sec.title": "Highlights",
       "beta.sec.sub": "Six areas, ordered by day-to-day impact",
       "beta.1.t": "Tasks, memory and history",
-      "beta.1.d": "Background results persist and return to the session that submitted them (no cross-session leaks; written to the session first if the model is offline); memory writes are atomic with deduped approvals; history lookup reconciles SQLite with JSONL. No longer marked BETA.",
+      "beta.1.d": "Background results persist and return to the session that submitted them (no cross-session leaks; written to the session first if the model is offline); memory writes are atomic with deduped approvals; history lookup reconciles SQLite with JSONL.",
       "beta.2.t": "Backends console",
       "beta.2.d": "Settings → Backends: see ComfyUI / LM Studio / TTS state and installed models, copy the exact field to paste a name into, and start, stop, free memory or open logs with declared commands.",
       "beta.3.t": "Media sleep & guardrails",
       "beta.3.d": "Media generation and read-aloud; MEDIA_SLEEP_LLM unloads the local model only when truly idle, skips with a notice while busy, and resumes after media ends or when you chat, so model turns and media never fight over memory.",
       "beta.4.t": "Permissions & execution",
-      "beta.4.d": "v1.0.4 had no code execution or full file access; adds run_bash / run_python (run_cmd on Windows) and full file access behind six switches, all off by default; web_fetch and MCP are off by default (MCP remains BETA).",
+      "beta.4.d": "v1.0.4 had no code execution or full file access; adds run_bash / run_python (run_cmd on Windows) and full file access behind six switches, all off by default; web_fetch and MCP are off by default.",
       "beta.5.t": "Steadier finish",
       "beta.5.d": "258 silent exception handlers now write to logs/swallowed.jsonl (rate-limited, redacted, rotated); MCP servers and background tasks are cleaned up on quit; memory, history and backend edges have regression tests.",
       "beta.6.t": "Close & details",
-      "beta.6.d": "macOS defaults to staying in the background while Windows/Linux quit on close, switchable in Settings; a single-instance lock stops duplicate processes; Cmd+Q really quits after confirmation; per-session folders and cache cleanup (BETA) remain.",
+      "beta.6.d": "macOS defaults to staying in the background while Windows/Linux quit on close, switchable in Settings; a single-instance lock stops duplicate processes; Cmd+Q really quits after confirmation; per-session folders and cache cleanup remain.",
       "beta.extra": "Also: built-in skills grew from 6 to 14, adding background tasks, safe execution, skill authoring, structured documents, web research, memory hygiene and two long-form writing methods.",
       "beta.try.title": "Upgrading from v1.0.4",
       "beta.try.sub": "Replace the program files; .env and data/ stay untouched",
@@ -692,7 +692,7 @@
       "beta.step.2.t": "Reinstall built-in skills",
       "beta.step.2.d": "The 8 new skills do not install automatically; run <code>install_skills.py</code> once.",
       "beta.step.3.t": "Know the migrations",
-      "beta.step.3.d": "Existing uploads are not moved automatically. If you used an earlier BETA, an old <code>MEMORY.md</code> migrates on first launch.",
+      "beta.step.3.d": "Existing uploads are not moved automatically. If you used an earlier pre-release, an old <code>MEMORY.md</code> migrates on first launch.",
       "beta.cta.title": "Ready to try the v1.0.5 pre-release?",
       "beta.cta.sub": "Pre-release: APIs and behavior may still change before promotion.",
       "beta.download": "Download v1.0.5 pre-release",
