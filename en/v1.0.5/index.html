@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Local Harness v1.0.5 pre-release — From v1.0.4 to v1.0.5</title>
-<meta name="description" content="Local Harness v1.0.5 pre-release notes: tasks, long-term memory and history lookup leave beta, with a new Backends console, close-to-background, audited swallowed exceptions and a single-instance lock; full comparison with v1.0.4 and upgrade steps.">
-<meta name="keywords" content="Local Harness v1.0.5,pre-release,release notes,background tasks,long-term memory,Backends console,ComfyUI,LM Studio,TTS,AGPL,desktop agent">
+<meta name="description" content="Local Harness v1.0.5 pre-release notes: tasks, long-term memory and history lookup leave beta, with a new Backends console, close-to-background and execution hardening (environment scrubbing, narrow macOS/Linux sandbox, high-risk confirmations, custom blocked folders, on-demand CJK font); full comparison with v1.0.4 and upgrade steps.">
+<meta name="keywords" content="Local Harness v1.0.5,pre-release,release notes,background tasks,long-term memory,Backends console,exec sandbox,high-risk confirmation,blocked folders,CJK font,AGPL,desktop agent">
 <meta name="author" content="Local Harness contributors">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#122A47">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Local Harness">
 <meta property="og:title" content="Local Harness v1.0.5 pre-release — From v1.0.4 to v1.0.5">
-<meta property="og:description" content="v1.0.5 pre-release: tasks / memory / history out of beta, a new Backends console and close-to-background, audited swallowed exceptions and a single-instance lock; everything new since v1.0.4.">
+<meta property="og:description" content="v1.0.5 pre-release: tasks / memory / history out of beta, a new Backends console, close-to-background and execution hardening; everything new since v1.0.4.">
 <meta property="og:url" content="https://lhdesk.com/en/v1.0.5/">
 <meta property="og:image" content="https://lhdesk.com/assets/og-card-en.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Local Harness v1.0.5 pre-release — From v1.0.4 to v1.0.5">
-<meta name="twitter:description" content="v1.0.5 pre-release: tasks / memory / history out of beta, a new Backends console and close-to-background, audited swallowed exceptions and a single-instance lock; everything new since v1.0.4.">
+<meta name="twitter:description" content="v1.0.5 pre-release: tasks / memory / history out of beta, a new Backends console, close-to-background and execution hardening; everything new since v1.0.4.">
 <meta name="twitter:image" content="https://lhdesk.com/assets/og-card-en.png">
 <meta name="twitter:image:alt" content="Local Harness v1.0.5 pre-release">
 <script type="application/ld+json">
@@ -56,7 +56,7 @@
     {
       "@type": "Article",
       "headline": "Local Harness v1.0.5 pre-release — From v1.0.4 to v1.0.5",
-      "description": "Local Harness v1.0.5 pre-release notes: tasks, long-term memory and history lookup leave beta, with a new Backends console, close-to-background, audited swallowed exceptions and a single-instance lock; full comparison with v1.0.4 and upgrade steps.",
+      "description": "Local Harness v1.0.5 pre-release notes: tasks, long-term memory and history lookup leave beta, with a new Backends console, close-to-background and execution hardening (environment scrubbing, narrow macOS/Linux sandbox, high-risk confirmations, custom blocked folders, on-demand CJK font); full comparison with v1.0.4 and upgrade steps.",
       "inLanguage": "en",
       "datePublished": "2026-12-16",
       "dateModified": "2026-12-16",
@@ -106,7 +106,7 @@
   <div class="wrap beta-hero-inner">
     <div class="beta-kicker">PRE-RELEASE · v1.0.5</div>
     <h1>v1.0.5</h1>
-    <div class="tag">Tasks, memory and history lookup leave beta; a new Backends console and close-to-background arrive, with audited swallowed errors and a single-instance lock</div>
+    <div class="tag">Tasks, memory and history leave beta, with a new Backends console and close-to-background; execution is hardened too: environment scrubbing, a narrow macOS/Linux sandbox, separate high-risk confirmations, custom blocked folders and an on-demand CJK font.</div>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.5/LocalHarnessv1.0.5.zip" download>
         <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
@@ -164,7 +164,7 @@
           <tr>
             <td>Permissions and egress</td>
             <td>No permission switches; only ask_cloud egress</td>
-            <td>6 switches; adds web_fetch, MCP, full file access (off by default)</td>
+            <td>6 switches; adds web_fetch, MCP, full file access (off by default); environment scrubbing + narrow macOS/Linux sandbox</td>
           </tr>
           <tr>
             <td>Built-in skills</td>
@@ -174,7 +174,7 @@
           <tr>
             <td>Code execution</td>
             <td>None</td>
-            <td>Adds run_bash / run_python; run_cmd on Windows</td>
+            <td>Adds run_bash / run_python; run_cmd on Windows; exec sandbox on macOS/Linux</td>
           </tr>
         </tbody>
       </table>
@@ -203,8 +203,8 @@
         </div>
         <div class="beta-card">
           <span class="k">04</span>
-          <h3>Permissions &amp; execution</h3>
-          <p>v1.0.4 had no code execution or full file access; adds run_bash / run_python (run_cmd on Windows) and full file access behind six switches, all off by default; web_fetch and MCP are off by default.</p>
+          <h3>Permissions, execution and sandbox</h3>
+          <p>Six switches, all off by default (full file access, run_bash / run_python, skill writing, web_fetch, MCP, backend control); exec children get a scrubbed environment and macOS/Linux apply a narrow path sandbox; dangerous commands use a separate red confirmation; custom blocked folders are supported.</p>
         </div>
         <div class="beta-card">
           <span class="k">05</span>
@@ -213,8 +213,8 @@
         </div>
         <div class="beta-card">
           <span class="k">06</span>
-          <h3>Close &amp; details</h3>
-          <p>macOS defaults to staying in the background while Windows/Linux quit on close, switchable in Settings; a single-instance lock stops duplicate processes; Cmd+Q really quits after confirmation; per-session folders and cache cleanup remain.</p>
+          <h3>Close, font and details</h3>
+          <p>macOS defaults to staying in the background while Windows/Linux quit on close, switchable in Settings; a single-instance lock stops duplicate processes; Cmd+Q really quits after confirmation; without a CJK font the UI starts in English and can download Noto Sans CJK on demand (restart to apply).</p>
         </div>
       </div>
       <p class="beta-extra">Also: built-in skills grew from 6 to 14, adding background tasks, safe execution, skill authoring, structured documents, web research, memory hygiene and two long-form writing methods.</p>

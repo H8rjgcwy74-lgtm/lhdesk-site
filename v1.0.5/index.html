@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Local Harness v1.0.5 预发布 — 从 v1.0.4 到 v1.0.5</title>
-<meta name="description" content="Local Harness v1.0.5 预发布说明：任务、长期记忆与历史回查转正，新增后端控制台、关窗转后台、静默异常审计与单实例保护；含与 v1.0.4 的完整对比和升级步骤。">
-<meta name="keywords" content="Local Harness v1.0.5,预发布,更新日志,后台任务,长期记忆,后端控制台,ComfyUI,LM Studio,TTS,AGPL,桌面Agent">
+<meta name="description" content="Local Harness v1.0.5 预发布说明：任务、长期记忆与历史回查转正，新增后端控制台、关窗转后台和执行安全加固（环境清洗、macOS/Linux 窄口径沙箱、高危命令确认、自定义禁止访问文件夹、按需中文字体）；含与 v1.0.4 的完整对比和升级步骤。">
+<meta name="keywords" content="Local Harness v1.0.5,预发布,更新日志,后台任务,长期记忆,后端控制台,执行沙箱,高危确认,禁止访问文件夹,中文字体,AGPL,桌面Agent">
 <meta name="author" content="Local Harness contributors">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#122A47">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Local Harness">
 <meta property="og:title" content="Local Harness v1.0.5 预发布 — 从 v1.0.4 到 v1.0.5">
-<meta property="og:description" content="v1.0.5 预发布：任务 / 记忆 / 历史转正，新增后端控制台与关窗转后台，静默异常可审计，单实例防重复进程；对比 v1.0.4 的全部变化。">
+<meta property="og:description" content="v1.0.5 预发布：任务 / 记忆 / 历史转正，新增后端控制台、关窗转后台与执行安全加固；对比 v1.0.4 的全部变化。">
 <meta property="og:url" content="https://lhdesk.com/v1.0.5/">
 <meta property="og:image" content="https://lhdesk.com/assets/og-card-zh.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Local Harness v1.0.5 预发布 — 从 v1.0.4 到 v1.0.5">
-<meta name="twitter:description" content="v1.0.5 预发布：任务 / 记忆 / 历史转正，新增后端控制台与关窗转后台，静默异常可审计，单实例防重复进程；对比 v1.0.4 的全部变化。">
+<meta name="twitter:description" content="v1.0.5 预发布：任务 / 记忆 / 历史转正，新增后端控制台、关窗转后台与执行安全加固；对比 v1.0.4 的全部变化。">
 <meta name="twitter:image" content="https://lhdesk.com/assets/og-card-zh.png">
 <meta name="twitter:image:alt" content="Local Harness v1.0.5 预发布">
 <script type="application/ld+json">
@@ -56,7 +56,7 @@
     {
       "@type": "Article",
       "headline": "Local Harness v1.0.5 预发布 — 从 v1.0.4 到 v1.0.5",
-      "description": "Local Harness v1.0.5 预发布说明：任务、长期记忆与历史回查转正，新增后端控制台、关窗转后台、静默异常审计与单实例保护；含与 v1.0.4 的完整对比和升级步骤。",
+      "description": "Local Harness v1.0.5 预发布说明：任务、长期记忆与历史回查转正，新增后端控制台、关窗转后台和执行安全加固（环境清洗、macOS/Linux 窄口径沙箱、高危命令确认、自定义禁止访问文件夹、按需中文字体）；含与 v1.0.4 的完整对比和升级步骤。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-16",
       "dateModified": "2026-12-16",
@@ -106,7 +106,7 @@
   <div class="wrap beta-hero-inner">
     <div class="beta-kicker">PRE-RELEASE · v1.0.5</div>
     <h1>v1.0.5</h1>
-    <div class="tag">任务、记忆与历史回查转正，新增后端控制台与关窗转后台；静默异常可审计，单实例防重复进程</div>
+    <div class="tag">任务、记忆与历史回查转正，新增后端控制台和关窗转后台；同时加固执行安全：环境清洗、macOS/Linux 窄口径沙箱、高危命令单独确认、自定义禁止访问文件夹与按需中文字体。</div>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.5/LocalHarnessv1.0.5.zip" download>
         <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
@@ -164,7 +164,7 @@
           <tr>
             <td>权限与出网</td>
             <td>无权限开关；出网仅 ask_cloud</td>
-            <td>6 个开关；新增 web_fetch、MCP、全文件访问（默认关）</td>
+            <td>6 个开关；新增 web_fetch、MCP、全文件访问（默认关）；执行环境清洗 + macOS/Linux 窄口径沙箱</td>
           </tr>
           <tr>
             <td>内置 skill</td>
@@ -174,7 +174,7 @@
           <tr>
             <td>代码执行</td>
             <td>无</td>
-            <td>增加 run_bash / run_python；Windows 用 run_cmd</td>
+            <td>增加 run_bash / run_python；Windows 用 run_cmd；macOS/Linux 执行沙箱</td>
           </tr>
         </tbody>
       </table>
@@ -203,8 +203,8 @@
         </div>
         <div class="beta-card">
           <span class="k">04</span>
-          <h3>权限与执行</h3>
-          <p>v1.0.4 没有代码执行和全文件访问；新增 run_bash / run_python（Windows 用 run_cmd）与全文件访问等六个默认关闭的开关；web_fetch 与 MCP 默认关。</p>
+          <h3>权限、执行与沙箱</h3>
+          <p>六个默认关闭的开关（全文件访问、run_bash / run_python、写 skill、web_fetch、MCP、后端控制）；执行子进程默认清洗环境，macOS/Linux 提供窄口径沙箱；高危命令单独红色确认；支持自定义禁止访问的文件夹。</p>
         </div>
         <div class="beta-card">
           <span class="k">05</span>
@@ -213,8 +213,8 @@
         </div>
         <div class="beta-card">
           <span class="k">06</span>
-          <h3>关窗与细节</h3>
-          <p>macOS 默认关窗转后台，Windows/Linux 默认退出，可在设置里自行切换；单实例锁避免重复进程；真正退出用 Cmd+Q 并确认；仍保留会话独立文件夹与缓存清理。</p>
+          <h3>关窗、字体与细节</h3>
+          <p>macOS 默认关窗转后台，Windows/Linux 默认退出，可在设置里切换；单实例锁避免重复进程；真正退出用 Cmd+Q 并确认；缺少中文字体时界面默认英文，可按需下载 Noto Sans CJK 后重启生效。</p>
         </div>
       </div>
       <p class="beta-extra">另外：内置 skill 从 6 个增加到 14 个，新增后台任务、安全执行、写 skill、结构化文档、联网检索、记忆卫生和两类续写方法论。</p>
