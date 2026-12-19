@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://lhdesk.com"
 VERSION = "1.0.5"
-LAST_MOD = "2026-12-16"
+LAST_MOD = "2026-12-19"
 STABLE_DOWNLOAD = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/"
                    "releases/latest/download/LocalHarness.zip")
 PRE_DOWNLOAD = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"

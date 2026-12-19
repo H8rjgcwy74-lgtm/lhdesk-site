@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Local Harness v1.0.5 pre-release — From v1.0.4 to v1.0.5</title>
-<meta name="description" content="Local Harness v1.0.5 pre-release notes: tasks, long-term memory and history lookup leave beta, with a new Backends console, close-to-background and execution hardening (environment scrubbing, narrow macOS/Linux sandbox, high-risk confirmations, custom blocked folders, on-demand CJK font); full comparison with v1.0.4 and upgrade steps.">
-<meta name="keywords" content="Local Harness v1.0.5,pre-release,release notes,background tasks,long-term memory,Backends console,exec sandbox,high-risk confirmation,blocked folders,CJK font,AGPL,desktop agent">
+<title>Local Harness v1.0.5 — From v1.0.4 to v1.0.5</title>
+<meta name="description" content="Local Harness v1.0.5 release notes: tasks, long-term memory and history lookup leave beta, with a new Backends console, close-to-background and execution hardening (environment scrubbing, narrow macOS/Linux sandbox, high-risk confirmations, custom blocked folders, on-demand CJK font); MCP is offered as BETA (off by default); full comparison with v1.0.4 and upgrade steps.">
+<meta name="keywords" content="Local Harness v1.0.5,release notes,background tasks,long-term memory,Backends console,exec sandbox,high-risk confirmation,blocked folders,MCP,CJK font,AGPL,desktop agent">
 <meta name="author" content="Local Harness contributors">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#122A47">
@@ -18,20 +18,20 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Local Harness">
-<meta property="og:title" content="Local Harness v1.0.5 pre-release — From v1.0.4 to v1.0.5">
-<meta property="og:description" content="v1.0.5 pre-release: tasks / memory / history out of beta, a new Backends console, close-to-background and execution hardening; everything new since v1.0.4.">
+<meta property="og:title" content="Local Harness v1.0.5 — From v1.0.4 to v1.0.5">
+<meta property="og:description" content="v1.0.5 stable: tasks / memory / history out of beta, a new Backends console, close-to-background and execution hardening; MCP as BETA (off by default); everything new since v1.0.4.">
 <meta property="og:url" content="https://lhdesk.com/en/v1.0.5/">
 <meta property="og:image" content="https://lhdesk.com/assets/og-card-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Local Harness v1.0.5 pre-release">
+<meta property="og:image:alt" content="Local Harness v1.0.5">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Local Harness v1.0.5 pre-release — From v1.0.4 to v1.0.5">
-<meta name="twitter:description" content="v1.0.5 pre-release: tasks / memory / history out of beta, a new Backends console, close-to-background and execution hardening; everything new since v1.0.4.">
+<meta name="twitter:title" content="Local Harness v1.0.5 — From v1.0.4 to v1.0.5">
+<meta name="twitter:description" content="v1.0.5 stable: tasks / memory / history out of beta, a new Backends console, close-to-background and execution hardening; MCP as BETA (off by default); everything new since v1.0.4.">
 <meta name="twitter:image" content="https://lhdesk.com/assets/og-card-en.png">
-<meta name="twitter:image:alt" content="Local Harness v1.0.5 pre-release">
+<meta name="twitter:image:alt" content="Local Harness v1.0.5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,11 +55,11 @@
     },
     {
       "@type": "Article",
-      "headline": "Local Harness v1.0.5 pre-release — From v1.0.4 to v1.0.5",
-      "description": "Local Harness v1.0.5 pre-release notes: tasks, long-term memory and history lookup leave beta, with a new Backends console, close-to-background and execution hardening (environment scrubbing, narrow macOS/Linux sandbox, high-risk confirmations, custom blocked folders, on-demand CJK font); full comparison with v1.0.4 and upgrade steps.",
+      "headline": "Local Harness v1.0.5 — From v1.0.4 to v1.0.5",
+      "description": "Local Harness v1.0.5 release notes: tasks, long-term memory and history lookup leave beta, with a new Backends console, close-to-background and execution hardening (environment scrubbing, narrow macOS/Linux sandbox, high-risk confirmations, custom blocked folders, on-demand CJK font); MCP is offered as BETA (off by default); full comparison with v1.0.4 and upgrade steps.",
       "inLanguage": "en",
-      "datePublished": "2026-12-16",
-      "dateModified": "2026-12-16",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
       "author": {
         "@type": "Organization",
         "name": "Local Harness contributors"
@@ -104,19 +104,19 @@
     </div>
   </div>
   <div class="wrap beta-hero-inner">
-    <div class="beta-kicker">PRE-RELEASE · v1.0.5</div>
+    <div class="beta-kicker">RELEASE · v1.0.5</div>
     <h1>v1.0.5</h1>
-    <div class="tag">Tasks, memory and history leave beta, with a new Backends console and close-to-background; execution is hardened too: environment scrubbing, a narrow macOS/Linux sandbox, separate high-risk confirmations, custom blocked folders and an on-demand CJK font.</div>
+    <div class="tag">Tasks, memory and history leave beta, with a new Backends console and close-to-background; execution is hardened too: environment scrubbing, a narrow macOS/Linux sandbox, separate high-risk confirmations, custom blocked folders and an on-demand CJK font. MCP is offered as BETA: off by default, confirmation on every call, and server processes run outside the exec sandbox.</div>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.5/LocalHarnessv1.0.5.zip" download>
         <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
-        <span>Download v1.0.5 pre-release</span>
+        <span>Download v1.0.5</span>
       </a>
       <a class="btn btn-ghost" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/tag/v1.0.5" target="_blank" rel="noopener">
         <span>Release notes</span>
       </a>
     </div>
-    <p class="beta-warning">Pre-release: APIs and behavior may still change before promotion; the stable build remains the default download</p>
+    <p class="beta-warning">Stable release. MCP is BETA: off by default; server processes run with your account privileges outside the exec sandbox — only connect servers you trust.</p>
   </div>
 </header>
 
@@ -164,7 +164,7 @@
           <tr>
             <td>Permissions and egress</td>
             <td>No permission switches; only ask_cloud egress</td>
-            <td>6 switches; adds web_fetch, MCP, full file access (off by default); environment scrubbing + narrow macOS/Linux sandbox</td>
+            <td>6 switches; adds web_fetch, MCP (BETA, off by default), full file access (off by default); environment scrubbing + narrow macOS/Linux sandbox</td>
           </tr>
           <tr>
             <td>Built-in skills</td>
@@ -204,7 +204,7 @@
         <div class="beta-card">
           <span class="k">04</span>
           <h3>Permissions, execution and sandbox</h3>
-          <p>Six switches, all off by default (full file access, run_bash / run_python, skill writing, web_fetch, MCP, backend control); exec children get a scrubbed environment and macOS/Linux apply a narrow path sandbox; dangerous commands use a separate red confirmation; custom blocked folders are supported.</p>
+          <p>Six switches, all off by default (full file access, run_bash / run_python, skill writing, web_fetch, MCP, backend control); exec children get a scrubbed environment and macOS/Linux apply a narrow path sandbox; dangerous commands use a separate red confirmation; custom blocked folders are supported. MCP remains BETA: servers run with your account privileges, outside the exec sandbox and the workspace / blocked-folder limits; only connect servers you trust.</p>
         </div>
         <div class="beta-card">
           <span class="k">05</span>
@@ -245,12 +245,12 @@
     </div>
 
     <div class="band" style="margin-top:56px">
-      <h2>Ready to try the v1.0.5 pre-release?</h2>
-      <p>Pre-release: APIs and behavior may still change before promotion.</p>
+      <h2>v1.0.5 is released</h2>
+      <p>Stable release. MCP is still marked BETA: off by default, manual setup, and servers run outside the exec sandbox.</p>
       <div class="cta" style="justify-content:center">
         <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.5/LocalHarnessv1.0.5.zip" download>
           <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
-          <span>Download v1.0.5 pre-release</span>
+          <span>Download v1.0.5</span>
         </a>
         <a class="btn btn-ghost" href="/en/">Back to home</a>
       </div>

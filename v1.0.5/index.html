@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Local Harness v1.0.5 预发布 — 从 v1.0.4 到 v1.0.5</title>
-<meta name="description" content="Local Harness v1.0.5 预发布说明：任务、长期记忆与历史回查转正，新增后端控制台、关窗转后台和执行安全加固（环境清洗、macOS/Linux 窄口径沙箱、高危命令确认、自定义禁止访问文件夹、按需中文字体）；含与 v1.0.4 的完整对比和升级步骤。">
-<meta name="keywords" content="Local Harness v1.0.5,预发布,更新日志,后台任务,长期记忆,后端控制台,执行沙箱,高危确认,禁止访问文件夹,中文字体,AGPL,桌面Agent">
+<title>Local Harness v1.0.5 — 从 v1.0.4 到 v1.0.5</title>
+<meta name="description" content="Local Harness v1.0.5 正式版说明：任务、长期记忆与历史回查转正，新增后端控制台、关窗转后台和执行安全加固（环境清洗、macOS/Linux 窄口径沙箱、高危命令确认、自定义禁止访问文件夹、按需中文字体）；MCP 以 BETA 提供（默认关闭）；含与 v1.0.4 的完整对比和升级步骤。">
+<meta name="keywords" content="Local Harness v1.0.5,正式版,更新日志,后台任务,长期记忆,后端控制台,执行沙箱,高危确认,禁止访问文件夹,MCP,中文字体,AGPL,桌面Agent">
 <meta name="author" content="Local Harness contributors">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#122A47">
@@ -18,20 +18,20 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Local Harness">
-<meta property="og:title" content="Local Harness v1.0.5 预发布 — 从 v1.0.4 到 v1.0.5">
-<meta property="og:description" content="v1.0.5 预发布：任务 / 记忆 / 历史转正，新增后端控制台、关窗转后台与执行安全加固；对比 v1.0.4 的全部变化。">
+<meta property="og:title" content="Local Harness v1.0.5 — 从 v1.0.4 到 v1.0.5">
+<meta property="og:description" content="v1.0.5 正式版：任务 / 记忆 / 历史转正，新增后端控制台、关窗转后台与执行安全加固；MCP 以 BETA 提供（默认关闭）；对比 v1.0.4 的全部变化。">
 <meta property="og:url" content="https://lhdesk.com/v1.0.5/">
 <meta property="og:image" content="https://lhdesk.com/assets/og-card-zh.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Local Harness v1.0.5 预发布">
+<meta property="og:image:alt" content="Local Harness v1.0.5">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Local Harness v1.0.5 预发布 — 从 v1.0.4 到 v1.0.5">
-<meta name="twitter:description" content="v1.0.5 预发布：任务 / 记忆 / 历史转正，新增后端控制台、关窗转后台与执行安全加固；对比 v1.0.4 的全部变化。">
+<meta name="twitter:title" content="Local Harness v1.0.5 — 从 v1.0.4 到 v1.0.5">
+<meta name="twitter:description" content="v1.0.5 正式版：任务 / 记忆 / 历史转正，新增后端控制台、关窗转后台与执行安全加固；MCP 以 BETA 提供（默认关闭）；对比 v1.0.4 的全部变化。">
 <meta name="twitter:image" content="https://lhdesk.com/assets/og-card-zh.png">
-<meta name="twitter:image:alt" content="Local Harness v1.0.5 预发布">
+<meta name="twitter:image:alt" content="Local Harness v1.0.5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,11 +55,11 @@
     },
     {
       "@type": "Article",
-      "headline": "Local Harness v1.0.5 预发布 — 从 v1.0.4 到 v1.0.5",
-      "description": "Local Harness v1.0.5 预发布说明：任务、长期记忆与历史回查转正，新增后端控制台、关窗转后台和执行安全加固（环境清洗、macOS/Linux 窄口径沙箱、高危命令确认、自定义禁止访问文件夹、按需中文字体）；含与 v1.0.4 的完整对比和升级步骤。",
+      "headline": "Local Harness v1.0.5 — 从 v1.0.4 到 v1.0.5",
+      "description": "Local Harness v1.0.5 正式版说明：任务、长期记忆与历史回查转正，新增后端控制台、关窗转后台和执行安全加固（环境清洗、macOS/Linux 窄口径沙箱、高危命令确认、自定义禁止访问文件夹、按需中文字体）；MCP 以 BETA 提供（默认关闭）；含与 v1.0.4 的完整对比和升级步骤。",
       "inLanguage": "zh-CN",
-      "datePublished": "2026-12-16",
-      "dateModified": "2026-12-16",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
       "author": {
         "@type": "Organization",
         "name": "Local Harness contributors"
@@ -104,19 +104,19 @@
     </div>
   </div>
   <div class="wrap beta-hero-inner">
-    <div class="beta-kicker">PRE-RELEASE · v1.0.5</div>
+    <div class="beta-kicker">RELEASE · v1.0.5</div>
     <h1>v1.0.5</h1>
-    <div class="tag">任务、记忆与历史回查转正，新增后端控制台和关窗转后台；同时加固执行安全：环境清洗、macOS/Linux 窄口径沙箱、高危命令单独确认、自定义禁止访问文件夹与按需中文字体。</div>
+    <div class="tag">任务、记忆与历史回查转正，新增后端控制台和关窗转后台；同时加固执行安全：环境清洗、macOS/Linux 窄口径沙箱、高危命令单独确认、自定义禁止访问文件夹与按需中文字体。MCP 以 BETA 提供：默认关闭、每次调用需确认，server 不受执行沙箱约束。</div>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.5/LocalHarnessv1.0.5.zip" download>
         <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
-        <span>下载 v1.0.5 预发布包</span>
+        <span>下载 v1.0.5</span>
       </a>
       <a class="btn btn-ghost" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/tag/v1.0.5" target="_blank" rel="noopener">
         <span>Release 说明</span>
       </a>
     </div>
-    <p class="beta-warning">预发布版本：接口与行为仍可能微调，确认稳定后会转为正式版；正式版下载仍以下载页为准</p>
+    <p class="beta-warning">正式版已发布；MCP 为 BETA 功能：默认关闭，server 以用户权限运行且不受执行沙箱约束，仅连接可信 server。</p>
   </div>
 </header>
 
@@ -164,7 +164,7 @@
           <tr>
             <td>权限与出网</td>
             <td>无权限开关；出网仅 ask_cloud</td>
-            <td>6 个开关；新增 web_fetch、MCP、全文件访问（默认关）；执行环境清洗 + macOS/Linux 窄口径沙箱</td>
+            <td>6 个开关；新增 web_fetch、MCP（BETA，默认关闭）、全文件访问（默认关）；执行环境清洗 + macOS/Linux 窄口径沙箱</td>
           </tr>
           <tr>
             <td>内置 skill</td>
@@ -204,7 +204,7 @@
         <div class="beta-card">
           <span class="k">04</span>
           <h3>权限、执行与沙箱</h3>
-          <p>六个默认关闭的开关（全文件访问、run_bash / run_python、写 skill、web_fetch、MCP、后端控制）；执行子进程默认清洗环境，macOS/Linux 提供窄口径沙箱；高危命令单独红色确认；支持自定义禁止访问的文件夹。</p>
+          <p>六个默认关闭的开关（全文件访问、run_bash / run_python、写 skill、web_fetch、MCP、后端控制）；执行子进程默认清洗环境，macOS/Linux 提供窄口径沙箱；高危命令单独红色确认；支持自定义禁止访问的文件夹。MCP 仍为 BETA：server 以用户权限运行，不受执行沙箱、工作区与禁区限制，只连接可信 server。</p>
         </div>
         <div class="beta-card">
           <span class="k">05</span>
@@ -245,12 +245,12 @@
     </div>
 
     <div class="band" style="margin-top:56px">
-      <h2>准备好试 v1.0.5 预发布了吗？</h2>
-      <p>预发布版本：接口与行为仍可能微调，确认稳定后会转为正式版。</p>
+      <h2>v1.0.5 已发布</h2>
+      <p>稳定版。MCP 仍以 BETA 标注：默认关闭、需手动配置，server 不受执行沙箱约束。</p>
       <div class="cta" style="justify-content:center">
         <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.5/LocalHarnessv1.0.5.zip" download>
           <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
-          <span>下载 v1.0.5 预发布包</span>
+          <span>下载 v1.0.5</span>
         </a>
         <a class="btn btn-ghost" href="/">返回首页</a>
       </div>
