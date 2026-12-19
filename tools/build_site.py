@@ -25,7 +25,7 @@ LAST_MOD = "2026-12-19"
 STABLE_DOWNLOAD = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/"
                    "releases/latest/download/LocalHarness.zip")
 PRE_DOWNLOAD = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
-                "download/v1.0.5/LocalHarnessv1.0.5.zip")
+                "download/v1.0.5/LocalHarness.zip")
 RELEASE_PAGE = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
                 "tag/v1.0.5")
 V106_DOWNLOAD = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
