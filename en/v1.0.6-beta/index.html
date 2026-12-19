@@ -144,7 +144,7 @@
           <tr>
             <td>DSH plugins (BETA)</td>
             <td>None</td>
-            <td>Separate Node sidecar + Cordis-compatible host (Context / Service / defineTool / tools / workspace / storage / scheduler); sync and async paths both check symlink escapes</td>
+            <td>Separate Node sidecar + Cordis-compatible host (Context / Service / defineTool / tools / workspace / storage / scheduler); sync and async paths both check symlink escapes; calls get a real AbortSignal, 120 s timeout, Stop cancellation and input-schema validation</td>
           </tr>
           <tr>
             <td>Config files</td>
@@ -209,12 +209,12 @@
         <div class="beta-card">
           <span class="k">05</span>
           <h3>Security and sandbox details</h3>
-          <p>All DSH/MCP input_schema descriptions, property names, enums, defaults and examples are treated as untrusted data and restored before execution; DSH rejects dangling symlink writes and opens files with O_NOFOLLOW; narrow macOS seatbelt / Linux bwrap sandbox; Linux masks GUI thread environ paths; anchor/key writes use fsync and keychain secrets never appear in argv.</p>
+          <p>All DSH/MCP input_schema descriptions, property names, enums, defaults and examples are treated as untrusted data and restored before execution; DSH rejects dangling symlink writes and opens files with O_NOFOLLOW; narrow macOS seatbelt / Linux bwrap sandbox; Linux masks GUI thread environ paths; anchor/key writes use fsync and keychain secrets never appear in argv; DSH calls receive a real AbortSignal with a 120 s default timeout and Stop cancellation, arguments are validated against the plugin&#x27;s original JSON Schema subset before execute, and a sidecar blocked synchronously is recycled after the post-timeout health check fails.</p>
         </div>
         <div class="beta-card">
           <span class="k">06</span>
           <h3>UI polish and verification</h3>
-          <p>Data management dialog has import above export; the Settings title-bar button fits its label; backend page uses two cards like the model page; backend cards are ordered LLM → ComfyUI → TTS with proper casing. Local beta passes 139 tests (2 platform skipped); stable line passes 101 tests.</p>
+          <p>Data management dialog has import above export; the Settings title-bar button fits its label; backend page uses two cards like the model page; backend cards are ordered LLM → ComfyUI → TTS with proper casing. Local beta passes 142 tests (2 platform skipped, including DSH timeout/cancel/schema regressions); stable line passes 101 tests.</p>
         </div>
       </div>
       <p class="beta-extra">MCP stays BETA (off by default; server processes run outside the exec sandbox). DSH plugins and cross-platform import are experimental / best-effort; Windows kernel sandbox and scheduled tasks are not included yet.</p>
