@@ -88,8 +88,7 @@
     "more.8.t": "Opt-in permissions",
     "more.8.d": "Six switches default to off: full file access, code execution, skill authoring, web_fetch, MCP (BETA) and backend control; changes apply live and high-risk actions require per-call confirmation.",
     "more.9.t": "Chat & input experience",
-    "more.9.d": "Session list, drag-and-drop uploads with inline file chips, automatic image/video handling, paginated long chats with collapsible tool blocks, per-session folders and live error/blocking notices.",
-    "band.pre": "See pre-release"
+    "more.9.d": "Session list, drag-and-drop uploads with inline file chips, automatic image/video handling, paginated long chats with collapsible tool blocks, per-session folders and live error/blocking notices."
   },
   "version": {
     "beta.back": "Back to home",
