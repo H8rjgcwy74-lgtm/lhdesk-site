@@ -5,10 +5,10 @@
     "og_locale_alternate": "en_US",
     "home": {
       "title": "Local Harness — 本地运行的桌面 Agent",
-      "description": "Local Harness 是一个本地优先的桌面 Agent：工作区自由读写，会话与日志全程可校验；执行子进程默认清洗环境并提供 macOS/Linux 窄口径沙箱，危险命令单独确认，可自定义禁止访问的文件夹；唯一对外通道是受限、可人工把控的云端搜索。支持 macOS / Windows / Linux，AGPL-3.0 开源。",
+      "description": "Local Harness 是一个本地优先的桌面 Agent：工作区自由读写，会话与日志全程可校验；执行子进程默认清洗环境并提供 macOS/Linux 窄口径沙箱，危险命令单独确认，可自定义禁止访问的文件夹；MCP 与 DSH/Cordis 插件兼容层（BETA）默认关闭、每次调用需确认；唯一对外通道是受限、可人工把控的云端搜索。支持 macOS / Windows / Linux，AGPL-3.0 开源。",
       "keywords": "Local Harness,本地Agent,桌面Agent,本地优先,隐私,离线AI,执行沙箱,高危确认,禁止访问文件夹,审计日志,中文字体,AGPL,macOS,Windows,Linux",
       "og_title": "Local Harness — 本地运行的桌面 Agent",
-      "og_description": "本地优先的桌面 Agent：工作区自由读写，执行有沙箱、危险操作单独确认，可自定义禁止访问的文件夹；全程可校验，唯一对外通道是受限、可人工把控的云端搜索。AGPL-3.0 开源。",
+      "og_description": "本地优先的桌面 Agent：工作区自由读写，执行有沙箱、危险操作单独确认，可自定义禁止访问的文件夹；MCP 与 DSH 插件（BETA）默认关闭、逐次确认；全程可校验。AGPL-3.0 开源。",
       "og_image": "og-card-zh.png",
       "og_image_alt": "Local Harness — 本地运行的桌面 Agent"
     },
@@ -36,7 +36,7 @@
     }
   },
   "home": {
-    "hero.tag": "本地运行的桌面 Agent。工作区自由读写，关键路径有沙箱，危险操作单独确认；唯一对外通道是受限、可人工把控的云端搜索。",
+    "hero.tag": "本地运行的桌面 Agent。工作区自由读写，关键路径有沙箱，危险操作单独确认；MCP 与 DSH/Cordis 插件兼容层以 BETA 提供，默认关闭、每次调用都需确认。",
     "cta.download": "下载 ZIP",
     "cta.github": "GitHub 仓库",
     "cta.github2": "查看 GitHub",
@@ -45,10 +45,10 @@
     "meta.license": "<b>AGPL-3.0</b> 开源",
     "feat.title": "为隐私而设计，为顺手而打磨",
     "feat.sub": "一个单窗口桌面应用，会话与日志全程可校验",
-    "feat.1.t": "本地运行",
-    "feat.1.d": "工作区自由读写；对外仅有一个受限的云端搜索通道，需人工配置与确认。",
+    "feat.1.t": "本地运行与插件扩展",
+    "feat.1.d": "工作区自由读写；MCP 与 DSH/Cordis 插件兼容层（BETA）默认关闭，每次调用逐次确认，结果按不可信数据处理；唯一对外通道是受限的云端搜索。",
     "feat.2.t": "隐私安全",
-    "feat.2.d": "API key 单独存放、权限收紧；执行子进程默认清洗环境，macOS/Linux 用窄口径沙箱拒绝敏感路径，支持自定义禁止访问的文件夹；高危命令单独红色确认。",
+    "feat.2.d": "API key 单独存放、权限收紧；执行子进程默认清洗环境，macOS/Linux 用窄口径沙箱拒绝敏感路径，支持自定义禁止访问的文件夹；高危命令单独红色确认。MCP 与 DSH 插件进程不受执行沙箱约束，只连可信来源。",
     "feat.3.t": "多模态",
     "feat.3.d": "图片、视频自适应喂给模型；大视频自动抽帧；生图生视频产物自动预览。",
     "feat.4.t": "日志审计",

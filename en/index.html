@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Local Harness — A desktop agent that runs locally</title>
-<meta name="description" content="Local Harness is a local-first desktop agent: read and write freely in your workspace and verify every session and log entry; exec children get a scrubbed environment and a narrow macOS/Linux sandbox, dangerous commands need a separate confirmation, and you can add custom blocked folders. The only outbound path is a restricted, human-controlled cloud search. Runs on macOS / Windows / Linux; open source under AGPL-3.0.">
+<meta name="description" content="Local Harness is a local-first desktop agent: read and write freely in your workspace and verify every session and log entry; exec children get a scrubbed environment and a narrow macOS/Linux sandbox, dangerous commands need a separate confirmation, and you can add custom blocked folders; MCP and the DSH/Cordis plugin compatibility layer (BETA) are off by default and need confirmation on every call; the only outbound path is a restricted, human-controlled cloud search. Runs on macOS / Windows / Linux; open source under AGPL-3.0.">
 <meta name="keywords" content="Local Harness,local Agent,desktop Agent,local-first,privacy,offline AI,exec sandbox,high-risk confirmation,blocked folders,audit log,CJK font,AGPL,macOS,Windows,Linux">
 <meta name="author" content="Local Harness contributors">
 <meta name="robots" content="index, follow">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Local Harness">
 <meta property="og:title" content="Local Harness — A desktop agent that runs locally">
-<meta property="og:description" content="A local-first desktop agent: a free workspace, a sandbox for key paths, separate confirmation for dangerous actions and custom blocked folders; verifiable sessions, with one restricted, human-controlled cloud search channel. AGPL-3.0.">
+<meta property="og:description" content="A local-first desktop agent: a free workspace, a sandbox for key paths, separate confirmation for dangerous actions and custom blocked folders; MCP and DSH plugins (BETA) are off by default with per-call confirmation; verifiable sessions. AGPL-3.0.">
 <meta property="og:url" content="https://lhdesk.com/en/">
 <meta property="og:image" content="https://lhdesk.com/assets/og-card-en.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Local Harness — A desktop agent that runs locally">
-<meta name="twitter:description" content="A local-first desktop agent: a free workspace, a sandbox for key paths, separate confirmation for dangerous actions and custom blocked folders; verifiable sessions, with one restricted, human-controlled cloud search channel. AGPL-3.0.">
+<meta name="twitter:description" content="A local-first desktop agent: a free workspace, a sandbox for key paths, separate confirmation for dangerous actions and custom blocked folders; MCP and DSH plugins (BETA) are off by default with per-call confirmation; verifiable sessions. AGPL-3.0.">
 <meta name="twitter:image" content="https://lhdesk.com/assets/og-card-en.png">
 <meta name="twitter:image:alt" content="Local Harness — A desktop agent that runs locally">
 <script type="application/ld+json">
@@ -60,7 +60,7 @@
       "name": "Local Harness",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Windows, Linux",
-      "description": "Local Harness is a local-first desktop agent: read and write freely in your workspace and verify every session and log entry; exec children get a scrubbed environment and a narrow macOS/Linux sandbox, dangerous commands need a separate confirmation, and you can add custom blocked folders. The only outbound path is a restricted, human-controlled cloud search. Runs on macOS / Windows / Linux; open source under AGPL-3.0.",
+      "description": "Local Harness is a local-first desktop agent: read and write freely in your workspace and verify every session and log entry; exec children get a scrubbed environment and a narrow macOS/Linux sandbox, dangerous commands need a separate confirmation, and you can add custom blocked folders; MCP and the DSH/Cordis plugin compatibility layer (BETA) are off by default and need confirmation on every call; the only outbound path is a restricted, human-controlled cloud search. Runs on macOS / Windows / Linux; open source under AGPL-3.0.",
       "license": "https://www.gnu.org/licenses/agpl-3.0.html",
       "url": "https://lhdesk.com/",
       "downloadUrl": "https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/latest/download/LocalHarness.zip",
@@ -99,7 +99,7 @@
     <div class="brand"><div class="logo-box"><img src="/assets/logo.png" width="128" height="128" alt="Local Harness logo"></div></div>
     <div>
       <h1>Local <span>Harness</span></h1>
-      <div class="tag">A desktop agent that runs locally. A free workspace with a sandbox for key paths and separate confirmation for dangerous actions; the only outbound path is a restricted, human-controlled cloud search.</div>
+      <div class="tag">A desktop agent that runs locally. A free workspace with a sandbox for key paths and separate confirmation for dangerous actions; MCP and the DSH/Cordis plugin compatibility layer are BETA, off by default, and need confirmation on every call.</div>
       <div class="cta">
         <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/latest/download/LocalHarness.zip" download>
           <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
@@ -132,13 +132,13 @@
     <div class="grid">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3"/></svg></div>
-        <h3>Runs locally</h3>
-        <p>Your workspace is freely readable and writable; the only outbound path is a restricted cloud search that needs setup and confirmation.</p>
+        <h3>Local runtime &amp; plugins</h3>
+        <p>A free workspace; MCP and the DSH/Cordis plugin compatibility layer (BETA) are off by default, confirm every call, and treat results as untrusted data; the only outbound path is a restricted cloud search.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 7.5-8 9-4.6-1.5-8-4-8-9V7l8-4z"/></svg></div>
         <h3>Privacy and safety</h3>
-        <p>API keys live in a separate file with tight permissions; exec children get a scrubbed environment, macOS/Linux apply a narrow path sandbox, and you can add custom blocked folders; dangerous commands use a separate red confirmation.</p>
+        <p>API keys live in a separate file with tight permissions; exec children get a scrubbed environment, macOS/Linux apply a narrow path sandbox, and you can add custom blocked folders; dangerous commands use a separate red confirmation. MCP and DSH plugin processes run outside the exec sandbox — only connect trusted sources.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></div>

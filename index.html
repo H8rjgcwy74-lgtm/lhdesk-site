@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Local Harness — 本地运行的桌面 Agent</title>
-<meta name="description" content="Local Harness 是一个本地优先的桌面 Agent：工作区自由读写，会话与日志全程可校验；执行子进程默认清洗环境并提供 macOS/Linux 窄口径沙箱，危险命令单独确认，可自定义禁止访问的文件夹；唯一对外通道是受限、可人工把控的云端搜索。支持 macOS / Windows / Linux，AGPL-3.0 开源。">
+<meta name="description" content="Local Harness 是一个本地优先的桌面 Agent：工作区自由读写，会话与日志全程可校验；执行子进程默认清洗环境并提供 macOS/Linux 窄口径沙箱，危险命令单独确认，可自定义禁止访问的文件夹；MCP 与 DSH/Cordis 插件兼容层（BETA）默认关闭、每次调用需确认；唯一对外通道是受限、可人工把控的云端搜索。支持 macOS / Windows / Linux，AGPL-3.0 开源。">
 <meta name="keywords" content="Local Harness,本地Agent,桌面Agent,本地优先,隐私,离线AI,执行沙箱,高危确认,禁止访问文件夹,审计日志,中文字体,AGPL,macOS,Windows,Linux">
 <meta name="author" content="Local Harness contributors">
 <meta name="robots" content="index, follow">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Local Harness">
 <meta property="og:title" content="Local Harness — 本地运行的桌面 Agent">
-<meta property="og:description" content="本地优先的桌面 Agent：工作区自由读写，执行有沙箱、危险操作单独确认，可自定义禁止访问的文件夹；全程可校验，唯一对外通道是受限、可人工把控的云端搜索。AGPL-3.0 开源。">
+<meta property="og:description" content="本地优先的桌面 Agent：工作区自由读写，执行有沙箱、危险操作单独确认，可自定义禁止访问的文件夹；MCP 与 DSH 插件（BETA）默认关闭、逐次确认；全程可校验。AGPL-3.0 开源。">
 <meta property="og:url" content="https://lhdesk.com/">
 <meta property="og:image" content="https://lhdesk.com/assets/og-card-zh.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Local Harness — 本地运行的桌面 Agent">
-<meta name="twitter:description" content="本地优先的桌面 Agent：工作区自由读写，执行有沙箱、危险操作单独确认，可自定义禁止访问的文件夹；全程可校验，唯一对外通道是受限、可人工把控的云端搜索。AGPL-3.0 开源。">
+<meta name="twitter:description" content="本地优先的桌面 Agent：工作区自由读写，执行有沙箱、危险操作单独确认，可自定义禁止访问的文件夹；MCP 与 DSH 插件（BETA）默认关闭、逐次确认；全程可校验。AGPL-3.0 开源。">
 <meta name="twitter:image" content="https://lhdesk.com/assets/og-card-zh.png">
 <meta name="twitter:image:alt" content="Local Harness — 本地运行的桌面 Agent">
 <script type="application/ld+json">
@@ -60,7 +60,7 @@
       "name": "Local Harness",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Windows, Linux",
-      "description": "Local Harness 是一个本地优先的桌面 Agent：工作区自由读写，会话与日志全程可校验；执行子进程默认清洗环境并提供 macOS/Linux 窄口径沙箱，危险命令单独确认，可自定义禁止访问的文件夹；唯一对外通道是受限、可人工把控的云端搜索。支持 macOS / Windows / Linux，AGPL-3.0 开源。",
+      "description": "Local Harness 是一个本地优先的桌面 Agent：工作区自由读写，会话与日志全程可校验；执行子进程默认清洗环境并提供 macOS/Linux 窄口径沙箱，危险命令单独确认，可自定义禁止访问的文件夹；MCP 与 DSH/Cordis 插件兼容层（BETA）默认关闭、每次调用需确认；唯一对外通道是受限、可人工把控的云端搜索。支持 macOS / Windows / Linux，AGPL-3.0 开源。",
       "license": "https://www.gnu.org/licenses/agpl-3.0.html",
       "url": "https://lhdesk.com/",
       "downloadUrl": "https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/latest/download/LocalHarness.zip",
@@ -99,7 +99,7 @@
     <div class="brand"><div class="logo-box"><img src="/assets/logo.png" width="128" height="128" alt="Local Harness logo"></div></div>
     <div>
       <h1>Local <span>Harness</span></h1>
-      <div class="tag">本地运行的桌面 Agent。工作区自由读写，关键路径有沙箱，危险操作单独确认；唯一对外通道是受限、可人工把控的云端搜索。</div>
+      <div class="tag">本地运行的桌面 Agent。工作区自由读写，关键路径有沙箱，危险操作单独确认；MCP 与 DSH/Cordis 插件兼容层以 BETA 提供，默认关闭、每次调用都需确认。</div>
       <div class="cta">
         <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/latest/download/LocalHarness.zip" download>
           <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
@@ -132,13 +132,13 @@
     <div class="grid">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3"/></svg></div>
-        <h3>本地运行</h3>
-        <p>工作区自由读写；对外仅有一个受限的云端搜索通道，需人工配置与确认。</p>
+        <h3>本地运行与插件扩展</h3>
+        <p>工作区自由读写；MCP 与 DSH/Cordis 插件兼容层（BETA）默认关闭，每次调用逐次确认，结果按不可信数据处理；唯一对外通道是受限的云端搜索。</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 7.5-8 9-4.6-1.5-8-4-8-9V7l8-4z"/></svg></div>
         <h3>隐私安全</h3>
-        <p>API key 单独存放、权限收紧；执行子进程默认清洗环境，macOS/Linux 用窄口径沙箱拒绝敏感路径，支持自定义禁止访问的文件夹；高危命令单独红色确认。</p>
+        <p>API key 单独存放、权限收紧；执行子进程默认清洗环境，macOS/Linux 用窄口径沙箱拒绝敏感路径，支持自定义禁止访问的文件夹；高危命令单独红色确认。MCP 与 DSH 插件进程不受执行沙箱约束，只连可信来源。</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></div>
