@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Harness v1.0.6-BETA 预发布 — DSH 插件兼容层（实验性）</title>
+<meta name="description" content="Local Harness v1.0.6-BETA 预发布说明：新增实验性 DSH / Cordis 插件兼容层（独立 Node sidecar、Cordis 兼容宿主、defineTool 工具接入、每次调用人工确认与审计），MCP 继续以 BETA 提供；含与 v1.0.5 的对比与升级步骤。">
+<meta name="keywords" content="Local Harness v1.0.6-BETA,预发布,DSH插件,Cordis,插件兼容,Node sidecar,MCP,执行沙箱,更新日志,AGPL,桌面Agent">
+<meta name="author" content="Local Harness contributors">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#122A47">
+<link rel="canonical" href="https://lhdesk.com/v1.0.6-beta/">
+<link rel="alternate" hreflang="zh-CN" href="https://lhdesk.com/v1.0.6-beta/">
+<link rel="alternate" hreflang="en" href="https://lhdesk.com/en/v1.0.6-beta/">
+<link rel="alternate" hreflang="x-default" href="https://lhdesk.com/v1.0.6-beta/">
+<link rel="icon" href="/assets/logo.ico" type="image/x-icon">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Local Harness">
+<meta property="og:title" content="Local Harness v1.0.6-BETA 预发布 — DSH 插件兼容层（实验性）">
+<meta property="og:description" content="v1.0.6-BETA：实验性 DSH/Cordis 插件兼容层，独立 Node sidecar，兼容 defineTool，人工确认与审计照旧；对比 v1.0.5 的变化。">
+<meta property="og:url" content="https://lhdesk.com/v1.0.6-beta/">
+<meta property="og:image" content="https://lhdesk.com/assets/og-card-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Local Harness v1.0.6-BETA 预发布">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local Harness v1.0.6-BETA 预发布 — DSH 插件兼容层（实验性）">
+<meta name="twitter:description" content="v1.0.6-BETA：实验性 DSH/Cordis 插件兼容层，独立 Node sidecar，兼容 defineTool，人工确认与审计照旧；对比 v1.0.5 的变化。">
+<meta name="twitter:image" content="https://lhdesk.com/assets/og-card-zh.png">
+<meta name="twitter:image:alt" content="Local Harness v1.0.6-BETA 预发布">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://lhdesk.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "v1.0.6-BETA",
+          "item": "https://lhdesk.com/v1.0.6-beta/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Local Harness v1.0.6-BETA 预发布 — DSH 插件兼容层（实验性）",
+      "description": "Local Harness v1.0.6-BETA 预发布说明：新增实验性 DSH / Cordis 插件兼容层（独立 Node sidecar、Cordis 兼容宿主、defineTool 工具接入、每次调用人工确认与审计），MCP 继续以 BETA 提供；含与 v1.0.5 的对比与升级步骤。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Organization",
+        "name": "Local Harness contributors"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Local Harness contributors",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://lhdesk.com/assets/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://lhdesk.com/v1.0.6-beta/"
+      },
+      "image": "https://lhdesk.com/assets/og-card-zh.png",
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Local Harness",
+        "softwareVersion": "1.0.5"
+      },
+      "isPartOf": {
+        "@id": "https://lhdesk.com/#website"
+      }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+
+<body>
+<header class="beta-hero">
+  <div class="topnav split">
+    <div class="wrap">
+      <a class="back-link" href="/"><span class="ar" aria-hidden="true">←</span><span>返回首页</span></a>
+      <nav class="lang-switch" role="group" aria-label="语言">
+        <a href="/v1.0.6-beta/" hreflang="zh-CN" lang="zh-CN" class="active">中文</a>
+        <a href="/en/v1.0.6-beta/" hreflang="en" lang="en" class="">EN</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap beta-hero-inner">
+    <div class="beta-kicker">PRE-RELEASE · v1.0.6-BETA</div>
+    <h1>v1.0.6-BETA</h1>
+    <div class="tag">实验性 DSH / Cordis 插件兼容层：在独立 Node sidecar 中加载 DSH 风格插件，把插件通过 ctx.tools.register(defineTool(...)) 注册的工具接入 LocalHarness；每次调用仍需人工确认并过关键词、源码与禁止文件夹闸门。MCP 继续以 BETA 提供。</div>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip" download>
+        <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
+        <span>下载 v1.0.6-BETA</span>
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/tag/v1.0.6-BETA" target="_blank" rel="noopener">
+        <span>Release 说明</span>
+      </a>
+    </div>
+    <p class="beta-warning">预发布版本：DSH 插件兼容层为实验性功能；插件以用户权限运行且不受执行沙箱约束，只加载可信插件。</p>
+  </div>
+</header>
+
+<section class="beta-body">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>和 v1.0.5 比，多了什么</h2>
+      <p>插件兼容 MVP，安全边界不变</p>
+    </div>
+    <div class="beta-table-wrap">
+      <table class="beta-table">
+        <thead>
+          <tr>
+            <th>方面</th>
+            <th>v1.0.4</th>
+            <th>v1.0.5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>界面</td>
+            <td>设置页 6 个权限开关</td>
+            <td>新增「允许 agent 调用 DSH 插件工具（BETA）」与「管理 DSH 插件（BETA）」窗口</td>
+          </tr>
+          <tr>
+            <td>DSH 插件</td>
+            <td>无</td>
+            <td>独立 Node sidecar + Cordis 兼容宿主（Context / Service / defineTool / tools / workspace / storage / scheduler）</td>
+          </tr>
+          <tr>
+            <td>配置文件</td>
+            <td>mcp.json</td>
+            <td>新增 plugins.json（0600，agent 不可读写）与 plugin_logs/</td>
+          </tr>
+          <tr>
+            <td>工具暴露</td>
+            <td>mcp_&lt;server&gt;_&lt;tool&gt;</td>
+            <td>dsh_&lt;plugin&gt;_&lt;tool&gt;；每次调用仍需确认，结果包不可信数据块</td>
+          </tr>
+          <tr>
+            <td>环境变量</td>
+            <td>无 MCP 清洗</td>
+            <td>DSH sidecar 默认走 sandbox.sanitize_env 清洗，不继承父进程密钥变量</td>
+          </tr>
+          <tr>
+            <td>安全检查</td>
+            <td>关键词 / 源码 / 禁止文件夹</td>
+            <td>DSH 插件工具同样经过关键词、源码、禁止文件夹闸门，并新增 dsh_plugins.* 审计事件</td>
+          </tr>
+          <tr>
+            <td>兼容范围</td>
+            <td>无</td>
+            <td>JS 插件（.mjs/.js/.cjs 或已构建包）；不支持 TS 源码、UI 扩展点与远程插件</td>
+          </tr>
+          <tr>
+            <td>平台</td>
+            <td>macOS / Windows / Linux</td>
+            <td>Node sidecar 跨平台；需系统已安装 Node.js（可用 LOCAL_HARNESS_NODE 指定）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="beta-try">
+      <div class="sec-h">
+        <h2>重点更新</h2>
+        <p>一个实验性兼容层，其余保持一致</p>
+      </div>
+      <div class="beta-grid">
+        <div class="beta-card">
+          <span class="k">01</span>
+          <h3>DSH / Cordis 插件兼容层（BETA）</h3>
+          <p>支持导出 apply(ctx)、默认对象或 Service 子类的插件；兼容 @deepseek-ai/cordis 与 @deepseek-ai/dsh-tools 的常用接口，内置 tools / logger / workspace / storage / scheduler 服务。</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">02</span>
+          <h3>插件管理窗口</h3>
+          <p>设置 → 权限与关键词 → 管理 DSH 插件（BETA）…：展示加载状态、错误与工具清单；可添加本地插件目录、启用/停用、重新加载。</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">03</span>
+          <h3>安全治理链</h3>
+          <p>每次调用人工确认、关键词闸门、源码篡改闸门、禁止文件夹路径闸门；结果包进 [DSH_PLUGIN_RESULT_&lt;nonce&gt;] 不可信块；审计只记长度与 SHA256。</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">04</span>
+          <h3>进程隔离与回收</h3>
+          <p>sidecar 是独立 Node 进程组；关闭开关、退出应用、重载时整组回收；日志写到 plugin_logs/host.log（agent 不可读）；插件崩溃不影响 GUI。</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">05</span>
+          <h3>诚实边界</h3>
+          <p>插件以当前用户权限运行，没有内核沙箱，不受执行沙箱、工作区与禁止文件夹约束，可读取其账户权限内可读的文件（含 .env）；环境已清洗，但只应加载可信插件。</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">06</span>
+          <h3>示例与测试</h3>
+          <p>仓库自带 examples/dsh_plugins/hello-world（greet / workspace_list）；新增 4 项 DSH 兼容测试，CI 在 Ubuntu 与 Windows + Node 20 上通过。</p>
+        </div>
+      </div>
+      <p class="beta-extra">MCP 继续以 BETA 提供（默认关闭；server 不受执行沙箱约束）。</p>
+    </div>
+
+    <div class="beta-try">
+      <div class="sec-h">
+        <h2>从 v1.0.5 升级</h2>
+        <p>替换程序文件即可，.env 与 data/ 不动</p>
+      </div>
+      <div class="step-row">
+        <div class="step">
+          <div class="n">1</div>
+          <h4>替换程序文件</h4>
+          <p>解压覆盖程序目录；配置、会话、记忆与审计原样保留。</p>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <h4>准备 Node.js</h4>
+          <p>安装 Node.js 20+；若 node 不在 PATH 中，可设置 <code>LOCAL_HARNESS_NODE</code> 指向可执行文件。</p>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <h4>配置插件（可选）</h4>
+          <p>在设置中开启 DSH 插件总开关，打开管理窗添加本地插件目录；首次只建议用示例插件验证。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band" style="margin-top:56px">
+      <h2>准备好试 v1.0.6-BETA 了吗？</h2>
+      <p>预发布版本：DSH 插件兼容层为实验性功能，不保证兼容所有 DSH 插件。</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip" download>
+          <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
+          <span>下载 v1.0.6-BETA</span>
+        </a>
+        <a class="btn btn-ghost" href="/">返回首页</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="beta-footer">
+  <div class="wrap">Local Harness · 以 <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL-3.0</a> 开源 · <a href="https://github.com/H8rjgcwy74-lgtm/LocalHarness" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

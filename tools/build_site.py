@@ -28,6 +28,10 @@ PRE_DOWNLOAD = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
                 "download/v1.0.5/LocalHarnessv1.0.5.zip")
 RELEASE_PAGE = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
                 "tag/v1.0.5")
+V106_DOWNLOAD = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
+                 "download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip")
+V106_RELEASE_PAGE = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
+                     "tag/v1.0.6-BETA")
 GITHUB = "https://github.com/H8rjgcwy74-lgtm/LocalHarness"
 
 PAGES = [
@@ -39,6 +43,10 @@ PAGES = [
      "zh": "/v1.0.5/", "en": "/en/v1.0.5/", "xdefault": "/v1.0.5/"},
     {"key": "version", "lang": "en", "out": "en/v1.0.5/index.html", "url": "/en/v1.0.5/",
      "zh": "/v1.0.5/", "en": "/en/v1.0.5/", "xdefault": "/v1.0.5/"},
+    {"key": "v106", "lang": "zh", "out": "v1.0.6-beta/index.html", "url": "/v1.0.6-beta/",
+     "zh": "/v1.0.6-beta/", "en": "/en/v1.0.6-beta/", "xdefault": "/v1.0.6-beta/"},
+    {"key": "v106", "lang": "en", "out": "en/v1.0.6-beta/index.html", "url": "/en/v1.0.6-beta/",
+     "zh": "/v1.0.6-beta/", "en": "/en/v1.0.6-beta/", "xdefault": "/v1.0.6-beta/"},
 ]
 
 STATIC_ASSETS = [
@@ -146,7 +154,8 @@ def jsonld(page: dict, content: dict, meta: dict) -> str:
                         {"@type": "ListItem", "position": 1,
                          "name": "首页" if lang == "zh" else "Home", "item": home_url},
                         {"@type": "ListItem", "position": 2,
-                         "name": "v1.0.5", "item": absurl(page["url"])},
+                         "name": "v1.0.6-BETA" if page.get("key") == "v106" else "v1.0.5",
+                         "item": absurl(page["url"])},
                     ],
                 },
                 {
@@ -208,6 +217,7 @@ def generate() -> tuple[dict[str, str], dict[str, str]]:
     body_tpls = {
         "home": (ROOT / "src/templates/home.html").read_text(encoding="utf-8"),
         "version": (ROOT / "src/templates/version.html").read_text(encoding="utf-8"),
+        "v106": (ROOT / "src/templates/v106.html").read_text(encoding="utf-8"),
     }
     nf_tpl = (ROOT / "src/templates/404.html").read_text(encoding="utf-8")
     css = (ROOT / "src/style.css").read_text(encoding="utf-8")
@@ -226,11 +236,15 @@ def generate() -> tuple[dict[str, str], dict[str, str]]:
             "EN_ACTIVE": en_active,
         })
         if page["key"] == "home":
-            page_vars["VERSION_URL"] = "/v1.0.5/" if page["lang"] == "zh" else "/en/v1.0.5/"
+            page_vars["VERSION_URL"] = "/v1.0.6-beta/" if page["lang"] == "zh" else "/en/v1.0.6-beta/"
         else:
             page_vars["HOME_URL"] = "/" if page["lang"] == "zh" else "/en/"
-            page_vars["PRE_DOWNLOAD_URL"] = PRE_DOWNLOAD
-            page_vars["RELEASE_URL"] = RELEASE_PAGE
+            if page["key"] == "v106":
+                page_vars["PRE_DOWNLOAD_URL"] = V106_DOWNLOAD
+                page_vars["RELEASE_URL"] = V106_RELEASE_PAGE
+            else:
+                page_vars["PRE_DOWNLOAD_URL"] = PRE_DOWNLOAD
+                page_vars["RELEASE_URL"] = RELEASE_PAGE
         head_vars = {
             "HTML_LANG": c["meta"]["lang"],
             "TITLE": meta["title"],

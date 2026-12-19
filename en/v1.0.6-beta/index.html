@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Harness v1.0.6-BETA pre-release — DSH plugin compatibility (experimental)</title>
+<meta name="description" content="Local Harness v1.0.6-BETA pre-release notes: an experimental DSH / Cordis plugin compatibility layer (separate Node sidecar, Cordis-compatible host, defineTool registration, per-call confirmation and audit); MCP stays BETA; comparison with v1.0.5 and upgrade steps.">
+<meta name="keywords" content="Local Harness v1.0.6-BETA,pre-release,DSH plugins,Cordis,plugin compatibility,Node sidecar,MCP,exec sandbox,release notes,AGPL,desktop agent">
+<meta name="author" content="Local Harness contributors">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#122A47">
+<link rel="canonical" href="https://lhdesk.com/en/v1.0.6-beta/">
+<link rel="alternate" hreflang="zh-CN" href="https://lhdesk.com/v1.0.6-beta/">
+<link rel="alternate" hreflang="en" href="https://lhdesk.com/en/v1.0.6-beta/">
+<link rel="alternate" hreflang="x-default" href="https://lhdesk.com/v1.0.6-beta/">
+<link rel="icon" href="/assets/logo.ico" type="image/x-icon">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Local Harness">
+<meta property="og:title" content="Local Harness v1.0.6-BETA pre-release — DSH plugin compatibility (experimental)">
+<meta property="og:description" content="v1.0.6-BETA: experimental DSH/Cordis plugin compatibility layer with a separate Node sidecar, defineTool support, confirmation and audit unchanged; what changed since v1.0.5.">
+<meta property="og:url" content="https://lhdesk.com/en/v1.0.6-beta/">
+<meta property="og:image" content="https://lhdesk.com/assets/og-card-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Local Harness v1.0.6-BETA pre-release">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local Harness v1.0.6-BETA pre-release — DSH plugin compatibility (experimental)">
+<meta name="twitter:description" content="v1.0.6-BETA: experimental DSH/Cordis plugin compatibility layer with a separate Node sidecar, defineTool support, confirmation and audit unchanged; what changed since v1.0.5.">
+<meta name="twitter:image" content="https://lhdesk.com/assets/og-card-en.png">
+<meta name="twitter:image:alt" content="Local Harness v1.0.6-BETA pre-release">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://lhdesk.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "v1.0.6-BETA",
+          "item": "https://lhdesk.com/en/v1.0.6-beta/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Local Harness v1.0.6-BETA pre-release — DSH plugin compatibility (experimental)",
+      "description": "Local Harness v1.0.6-BETA pre-release notes: an experimental DSH / Cordis plugin compatibility layer (separate Node sidecar, Cordis-compatible host, defineTool registration, per-call confirmation and audit); MCP stays BETA; comparison with v1.0.5 and upgrade steps.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Organization",
+        "name": "Local Harness contributors"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Local Harness contributors",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://lhdesk.com/assets/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://lhdesk.com/en/v1.0.6-beta/"
+      },
+      "image": "https://lhdesk.com/assets/og-card-en.png",
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Local Harness",
+        "softwareVersion": "1.0.5"
+      },
+      "isPartOf": {
+        "@id": "https://lhdesk.com/#website"
+      }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+
+<body>
+<header class="beta-hero">
+  <div class="topnav split">
+    <div class="wrap">
+      <a class="back-link" href="/en/"><span class="ar" aria-hidden="true">←</span><span>Back to home</span></a>
+      <nav class="lang-switch" role="group" aria-label="Language">
+        <a href="/v1.0.6-beta/" hreflang="zh-CN" lang="zh-CN" class="">中文</a>
+        <a href="/en/v1.0.6-beta/" hreflang="en" lang="en" class="active">EN</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap beta-hero-inner">
+    <div class="beta-kicker">PRE-RELEASE · v1.0.6-BETA</div>
+    <h1>v1.0.6-BETA</h1>
+    <div class="tag">Experimental DSH / Cordis plugin compatibility layer: DSH-style plugins load in a separate Node sidecar, and tools registered via ctx.tools.register(defineTool(...)) join Local Harness, with confirmation, keyword, source and blocked-folder gates on every call. MCP stays BETA.</div>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip" download>
+        <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
+        <span>Download v1.0.6-BETA</span>
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/tag/v1.0.6-BETA" target="_blank" rel="noopener">
+        <span>Release notes</span>
+      </a>
+    </div>
+    <p class="beta-warning">Pre-release: the DSH plugin layer is experimental; plugins run with your account privileges outside the exec sandbox — only load plugins you trust.</p>
+  </div>
+</header>
+
+<section class="beta-body">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>What changed since v1.0.5</h2>
+      <p>A plugin compatibility MVP without weakening the guardrails</p>
+    </div>
+    <div class="beta-table-wrap">
+      <table class="beta-table">
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>v1.0.4</th>
+            <th>v1.0.5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Interface</td>
+            <td>Six permission switches in Settings</td>
+            <td>Adds &quot;Allow the agent to call DSH plugin tools (BETA)&quot; and a &quot;Manage DSH plugins (BETA)&quot; window</td>
+          </tr>
+          <tr>
+            <td>DSH plugins</td>
+            <td>None</td>
+            <td>Separate Node sidecar + Cordis-compatible host (Context / Service / defineTool / tools / workspace / storage / scheduler)</td>
+          </tr>
+          <tr>
+            <td>Config files</td>
+            <td>mcp.json</td>
+            <td>Adds plugins.json (0600, unreadable/unwritable for the agent) and plugin_logs/</td>
+          </tr>
+          <tr>
+            <td>Tool names</td>
+            <td>mcp_&lt;server&gt;_&lt;tool&gt;</td>
+            <td>dsh_&lt;plugin&gt;_&lt;tool&gt;; every call still needs confirmation, results are wrapped as untrusted data</td>
+          </tr>
+          <tr>
+            <td>Environment</td>
+            <td>No scrubbing for MCP</td>
+            <td>DSH sidecar is scrubbed with sandbox.sanitize_env by default; parent secret variables are not inherited</td>
+          </tr>
+          <tr>
+            <td>Security checks</td>
+            <td>Keyword / source / blocked folders</td>
+            <td>DSH plugin tools pass the same keyword, source-tamper and blocked-folder gates; adds dsh_plugins.* audit events</td>
+          </tr>
+          <tr>
+            <td>Compatibility scope</td>
+            <td>None</td>
+            <td>JS plugins (.mjs/.js/.cjs or built packages); no TypeScript source, UI extension points or remote plugins</td>
+          </tr>
+          <tr>
+            <td>Platforms</td>
+            <td>macOS / Windows / Linux</td>
+            <td>Node sidecar is cross-platform; requires Node.js installed (set LOCAL_HARNESS_NODE to override)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="beta-try">
+      <div class="sec-h">
+        <h2>Highlights</h2>
+        <p>One experimental compatibility layer, everything else stays the same</p>
+      </div>
+      <div class="beta-grid">
+        <div class="beta-card">
+          <span class="k">01</span>
+          <h3>DSH / Cordis plugin compatibility (BETA)</h3>
+          <p>Supports modules exporting apply(ctx), default plugin objects or Service subclasses; maps common @deepseek-ai/cordis and @deepseek-ai/dsh-tools APIs; built-in tools / logger / workspace / storage / scheduler services.</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">02</span>
+          <h3>Plugin manager window</h3>
+          <p>Settings → Permissions &amp; keywords → Manage DSH plugins (BETA)…: shows load state, errors and tool inventory; add local plugin folders, toggle and reload.</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">03</span>
+          <h3>Governance chain</h3>
+          <p>Per-call confirmation, keyword gate, source-tamper gate and blocked-folder path gate; results wrapped in an untrusted [DSH_PLUGIN_RESULT_&lt;nonce&gt;] block; audits record length + SHA256 only.</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">04</span>
+          <h3>Process isolation and cleanup</h3>
+          <p>The sidecar is its own Node process group, killed as a whole on switch-off, app exit or reload; logs go to plugin_logs/host.log (unreadable for the agent); a crashing plugin does not take down the GUI.</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">05</span>
+          <h3>Honest limits</h3>
+          <p>Plugins run with your account privileges: no kernel sandbox, and the exec sandbox, workspace limits and blocked folders do not apply. They can read any file your account can read (including .env). The environment is scrubbed, but only load plugins you trust.</p>
+        </div>
+        <div class="beta-card">
+          <span class="k">06</span>
+          <h3>Example and tests</h3>
+          <p>Ships examples/dsh_plugins/hello-world (greet / workspace_list); adds 4 DSH compatibility tests; CI passes on Ubuntu and Windows with Node 20.</p>
+        </div>
+      </div>
+      <p class="beta-extra">MCP stays BETA (off by default; server processes run outside the exec sandbox).</p>
+    </div>
+
+    <div class="beta-try">
+      <div class="sec-h">
+        <h2>Upgrading from v1.0.5</h2>
+        <p>Replace the program files; .env and data/ stay untouched</p>
+      </div>
+      <div class="step-row">
+        <div class="step">
+          <div class="n">1</div>
+          <h4>Replace the program files</h4>
+          <p>Unzip over the program folder; config, sessions, memory and audit remain intact.</p>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <h4>Prepare Node.js</h4>
+          <p>Install Node.js 20+; if node is not on PATH, point <code>LOCAL_HARNESS_NODE</code> at the executable.</p>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <h4>Configure plugins (optional)</h4>
+          <p>Enable the DSH plugin switch in Settings and add a local plugin folder from the manager window; start with the bundled example plugin.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band" style="margin-top:56px">
+      <h2>Ready to try v1.0.6-BETA?</h2>
+      <p>Pre-release: the DSH plugin compatibility layer is experimental and does not guarantee every DSH plugin works.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip" download>
+          <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
+          <span>Download v1.0.6-BETA</span>
+        </a>
+        <a class="btn btn-ghost" href="/en/">Back to home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="beta-footer">
+  <div class="wrap">Local Harness · open source under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL-3.0</a> · <a href="https://github.com/H8rjgcwy74-lgtm/LocalHarness" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
