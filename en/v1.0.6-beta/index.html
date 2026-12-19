@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Local Harness v1.0.6-BETA pre-release — DSH plugin compatibility (experimental)</title>
-<meta name="description" content="Local Harness v1.0.6-BETA pre-release notes: an experimental DSH / Cordis plugin compatibility layer (separate Node sidecar, Cordis-compatible host, defineTool registration, per-call confirmation and audit); MCP stays BETA; comparison with v1.0.5 and upgrade steps.">
-<meta name="keywords" content="Local Harness v1.0.6-BETA,pre-release,DSH plugins,Cordis,plugin compatibility,Node sidecar,MCP,exec sandbox,release notes,AGPL,desktop agent">
+<title>Local Harness v1.0.6-BETA pre-release — DSH plugins, session import/export and audit hardening</title>
+<meta name="description" content="Local Harness v1.0.6-BETA pre-release notes: experimental DSH / Cordis plugin compatibility layer, local backend guide, audit-chain external anchor + HMAC, session import/export (DeepSeek / ChatGPT / Claude / generic), UI refinements and security fixes; MCP stays BETA.">
+<meta name="keywords" content="Local Harness v1.0.6-BETA,pre-release,DSH plugins,Cordis,plugin compatibility,local backend,session import export,audit chain,DeepSeek import,ChatGPT import,Claude import,MCP,AGPL,desktop agent">
 <meta name="author" content="Local Harness contributors">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#122A47">
@@ -18,8 +18,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Local Harness">
-<meta property="og:title" content="Local Harness v1.0.6-BETA pre-release — DSH plugin compatibility (experimental)">
-<meta property="og:description" content="v1.0.6-BETA: experimental DSH/Cordis plugin compatibility layer with a separate Node sidecar, defineTool support, confirmation and audit unchanged; what changed since v1.0.5.">
+<meta property="og:title" content="Local Harness v1.0.6-BETA pre-release — DSH plugins, session import/export and audit hardening">
+<meta property="og:description" content="v1.0.6-BETA: DSH/Cordis plugin compatibility layer, local backend guide, audit-chain HMAC + external anchor, session import/export (DeepSeek / ChatGPT / Claude / generic JSON·JSONL) and security hardening.">
 <meta property="og:url" content="https://lhdesk.com/en/v1.0.6-beta/">
 <meta property="og:image" content="https://lhdesk.com/assets/og-card-en.png">
 <meta property="og:image:width" content="1200">
@@ -28,8 +28,8 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Local Harness v1.0.6-BETA pre-release — DSH plugin compatibility (experimental)">
-<meta name="twitter:description" content="v1.0.6-BETA: experimental DSH/Cordis plugin compatibility layer with a separate Node sidecar, defineTool support, confirmation and audit unchanged; what changed since v1.0.5.">
+<meta name="twitter:title" content="Local Harness v1.0.6-BETA pre-release — DSH plugins, session import/export and audit hardening">
+<meta name="twitter:description" content="v1.0.6-BETA: DSH/Cordis plugin compatibility layer, local backend guide, audit-chain HMAC + external anchor, session import/export (DeepSeek / ChatGPT / Claude / generic JSON·JSONL) and security hardening.">
 <meta name="twitter:image" content="https://lhdesk.com/assets/og-card-en.png">
 <meta name="twitter:image:alt" content="Local Harness v1.0.6-BETA pre-release">
 <script type="application/ld+json">
@@ -55,8 +55,8 @@
     },
     {
       "@type": "Article",
-      "headline": "Local Harness v1.0.6-BETA pre-release — DSH plugin compatibility (experimental)",
-      "description": "Local Harness v1.0.6-BETA pre-release notes: an experimental DSH / Cordis plugin compatibility layer (separate Node sidecar, Cordis-compatible host, defineTool registration, per-call confirmation and audit); MCP stays BETA; comparison with v1.0.5 and upgrade steps.",
+      "headline": "Local Harness v1.0.6-BETA pre-release — DSH plugins, session import/export and audit hardening",
+      "description": "Local Harness v1.0.6-BETA pre-release notes: experimental DSH / Cordis plugin compatibility layer, local backend guide, audit-chain external anchor + HMAC, session import/export (DeepSeek / ChatGPT / Claude / generic), UI refinements and security fixes; MCP stays BETA.",
       "inLanguage": "en",
       "datePublished": "2026-12-19",
       "dateModified": "2026-12-19",
@@ -106,7 +106,7 @@
   <div class="wrap beta-hero-inner">
     <div class="beta-kicker">PRE-RELEASE · v1.0.6-BETA</div>
     <h1>v1.0.6-BETA</h1>
-    <div class="tag">Experimental DSH / Cordis plugin compatibility layer: DSH-style plugins load in a separate Node sidecar, and tools registered via ctx.tools.register(defineTool(...)) join Local Harness, with confirmation, keyword, source and blocked-folder gates on every call. MCP stays BETA.</div>
+    <div class="tag">This pre-release update adds an experimental DSH / Cordis plugin compatibility layer, a local backend guide, audit-chain external anchor + HMAC and dual-write consistency, session import/export (including DeepSeek / ChatGPT / Claude / generic JSON·JSONL) and UI refinements. MCP stays BETA.</div>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip" download>
         <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
@@ -116,7 +116,7 @@
         <span>Release notes</span>
       </a>
     </div>
-    <p class="beta-warning">Pre-release: the DSH plugin layer is experimental; plugins run with your account privileges outside the exec sandbox — only load plugins you trust.</p>
+    <p class="beta-warning">Pre-release: DSH plugins run with your account privileges outside the exec sandbox — only load plugins you trust; cross-platform import only parses local export files — only import trusted files.</p>
   </div>
 </header>
 
@@ -124,27 +124,27 @@
   <div class="wrap">
     <div class="sec-h">
       <h2>What changed since v1.0.5</h2>
-      <p>A plugin compatibility MVP without weakening the guardrails</p>
+      <p>A pre-release batch: plugin compatibility, local backends, audit hardening, session migration and security fixes</p>
     </div>
     <div class="beta-table-wrap">
       <table class="beta-table">
         <thead>
           <tr>
             <th>Area</th>
-            <th>v1.0.4</th>
             <th>v1.0.5</th>
+            <th>v1.0.6-BETA</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Interface</td>
-            <td>Six permission switches in Settings</td>
-            <td>Adds &quot;Allow the agent to call DSH plugin tools (BETA)&quot; and a &quot;Manage DSH plugins (BETA)&quot; window</td>
+            <td>UI and data management</td>
+            <td>Seven Settings sub-tabs; one backend card</td>
+            <td>Data management dialog (session import/export); separate Get a local backend card; backend cards ordered LLM → ComfyUI → TTS with proper casing</td>
           </tr>
           <tr>
-            <td>DSH plugins</td>
+            <td>DSH plugins (BETA)</td>
             <td>None</td>
-            <td>Separate Node sidecar + Cordis-compatible host (Context / Service / defineTool / tools / workspace / storage / scheduler)</td>
+            <td>Separate Node sidecar + Cordis-compatible host (Context / Service / defineTool / tools / workspace / storage / scheduler); sync and async paths both check symlink escapes</td>
           </tr>
           <tr>
             <td>Config files</td>
@@ -152,29 +152,29 @@
             <td>Adds plugins.json (0600, unreadable/unwritable for the agent) and plugin_logs/</td>
           </tr>
           <tr>
-            <td>Tool names</td>
-            <td>mcp_&lt;server&gt;_&lt;tool&gt;</td>
-            <td>dsh_&lt;plugin&gt;_&lt;tool&gt;; every call still needs confirmation, results are wrapped as untrusted data</td>
+            <td>Local backend guide</td>
+            <td>Probe / start / stop only</td>
+            <td>Detects LM Studio / Ollama / llama.cpp / vLLM / ComfyUI; one-click endpoint fill, official links, copyable install command and Ask the assistant</td>
           </tr>
           <tr>
-            <td>Environment</td>
-            <td>No scrubbing for MCP</td>
-            <td>DSH sidecar is scrubbed with sandbox.sanitize_env by default; parent secret variables are not inherited</td>
+            <td>Audit chain</td>
+            <td>Single hash chain, SQLite only, no truncation detection</td>
+            <td>JSONL primary + SQLite mirror with dual-write consistency; HMAC + external anchor outside data/; detects truncation/rollback; legacy logs migrate automatically</td>
           </tr>
           <tr>
-            <td>Security checks</td>
-            <td>Keyword / source / blocked folders</td>
-            <td>DSH plugin tools pass the same keyword, source-tamper and blocked-folder gates; adds dsh_plugins.* audit events</td>
+            <td>Security hardening</td>
+            <td>Keyword / source / blocked folders / sandbox</td>
+            <td>All DSH/MCP input_schema fields wrapped as untrusted data; DSH dangling symlink rejection; Linux thread environ masking; backend probes reject redirects</td>
           </tr>
           <tr>
-            <td>Compatibility scope</td>
-            <td>None</td>
-            <td>JS plugins (.mjs/.js/.cjs or built packages); no TypeScript source, UI extension points or remote plugins</td>
+            <td>Session data</td>
+            <td>Clear / delete (archive) only</td>
+            <td>Import/export: lossless .lhsessions.zip + read-only Markdown; DeepSeek v3 / ChatGPT / Claude / generic JSON·JSONL; preview, dedupe, new sid, atomic writes</td>
           </tr>
           <tr>
-            <td>Platforms</td>
+            <td>Platforms &amp; dependencies</td>
             <td>macOS / Windows / Linux</td>
-            <td>Node sidecar is cross-platform; requires Node.js installed (set LOCAL_HARNESS_NODE to override)</td>
+            <td>Same; DSH needs Node.js 20+ (override with LOCAL_HARNESS_NODE); Windows kernel sandbox and scheduled tasks are not included yet</td>
           </tr>
         </tbody>
       </table>
@@ -183,41 +183,41 @@
     <div class="beta-try">
       <div class="sec-h">
         <h2>Highlights</h2>
-        <p>One experimental compatibility layer, everything else stays the same</p>
+        <p>A pre-release batch of features and fixes on top of stable v1.0.5</p>
       </div>
       <div class="beta-grid">
         <div class="beta-card">
           <span class="k">01</span>
           <h3>DSH / Cordis plugin compatibility (BETA)</h3>
-          <p>Supports modules exporting apply(ctx), default plugin objects or Service subclasses; maps common @deepseek-ai/cordis and @deepseek-ai/dsh-tools APIs; built-in tools / logger / workspace / storage / scheduler services.</p>
+          <p>A separate Node sidecar loads DSH-style plugins and maps @deepseek-ai/cordis and @deepseek-ai/dsh-tools to a local shim (Context / Service / defineTool / tools / workspace / storage / scheduler). Every call needs confirmation and passes keyword, source-tamper and blocked-folder gates; results are wrapped as untrusted data. Example: examples/dsh_plugins/hello-world.</p>
         </div>
         <div class="beta-card">
           <span class="k">02</span>
-          <h3>Plugin manager window</h3>
-          <p>Settings → Permissions &amp; keywords → Manage DSH plugins (BETA)…: shows load state, errors and tool inventory; add local plugin folders, toggle and reload.</p>
+          <h3>Get a local backend</h3>
+          <p>A separate card under Settings → Backends detects LM Studio / Ollama / llama.cpp / vLLM / ComfyUI via localhost probes and common install paths. Running engines fill LOCAL_BASE_URL / MEDIA_BASE_URL in one click; missing ones offer official website / GitHub links, a copyable install command and Ask the assistant (only shown when an LLM backend is running). Nothing is downloaded or installed automatically.</p>
         </div>
         <div class="beta-card">
           <span class="k">03</span>
-          <h3>Governance chain</h3>
-          <p>Per-call confirmation, keyword gate, source-tamper gate and blocked-folder path gate; results wrapped in an untrusted [DSH_PLUGIN_RESULT_&lt;nonce&gt;] block; audits record length + SHA256 only.</p>
+          <h3>Audit-chain hardening</h3>
+          <p>JSONL is the primary log (HMAC-signed) and SQLite is a mirror synced from it; verify_chain() checks both copies and both chains, detecting edits, middle deletions and dual-write mismatches. An external anchor outside data/ detects tail truncation and rollback; legacy logs migrate on first start; write failures or chain anomalies mark a degraded state and raise a UI alert.</p>
         </div>
         <div class="beta-card">
           <span class="k">04</span>
-          <h3>Process isolation and cleanup</h3>
-          <p>The sidecar is its own Node process group, killed as a whole on switch-off, app exit or reload; logs go to plugin_logs/host.log (unreadable for the agent); a crashing plugin does not take down the GUI.</p>
+          <h3>Session import / export + cross-platform adapters</h3>
+          <p>Settings title bar → Data: native .lhsessions.zip keeps the hash chain for lossless re-import; read-only Markdown export; import supports DeepSeek official exports (format version 3), ChatGPT / Claude conversations.json and generic JSON·JSONL. Preview validates each session, marks duplicates, never overwrites, assigns a new sid, never executes historical tool calls, and excludes workspace files and uploads.</p>
         </div>
         <div class="beta-card">
           <span class="k">05</span>
-          <h3>Honest limits</h3>
-          <p>Plugins run with your account privileges: no kernel sandbox, and the exec sandbox, workspace limits and blocked folders do not apply. They can read any file your account can read (including .env). The environment is scrubbed, but only load plugins you trust.</p>
+          <h3>Security and sandbox details</h3>
+          <p>All DSH/MCP input_schema descriptions, property names, enums, defaults and examples are treated as untrusted data and restored before execution; DSH rejects dangling symlink writes and opens files with O_NOFOLLOW; narrow macOS seatbelt / Linux bwrap sandbox; Linux masks GUI thread environ paths; anchor/key writes use fsync and keychain secrets never appear in argv.</p>
         </div>
         <div class="beta-card">
           <span class="k">06</span>
-          <h3>Example and tests</h3>
-          <p>Ships examples/dsh_plugins/hello-world (greet / workspace_list); adds 4 DSH compatibility tests; CI passes on Ubuntu and Windows with Node 20.</p>
+          <h3>UI polish and verification</h3>
+          <p>Data management dialog has import above export; the Settings title-bar button fits its label; backend page uses two cards like the model page; backend cards are ordered LLM → ComfyUI → TTS with proper casing. Local beta passes 139 tests (2 platform skipped); stable line passes 101 tests.</p>
         </div>
       </div>
-      <p class="beta-extra">MCP stays BETA (off by default; server processes run outside the exec sandbox).</p>
+      <p class="beta-extra">MCP stays BETA (off by default; server processes run outside the exec sandbox). DSH plugins and cross-platform import are experimental / best-effort; Windows kernel sandbox and scheduled tasks are not included yet.</p>
     </div>
 
     <div class="beta-try">
@@ -229,24 +229,24 @@
         <div class="step">
           <div class="n">1</div>
           <h4>Replace the program files</h4>
-          <p>Unzip over the program folder; config, sessions, memory and audit remain intact.</p>
+          <p>Unzip over the program folder; config, sessions, memory and audit remain intact (legacy audit logs migrate automatically to the anchored format).</p>
         </div>
         <div class="step">
           <div class="n">2</div>
-          <h4>Prepare Node.js</h4>
-          <p>Install Node.js 20+; if node is not on PATH, point <code>LOCAL_HARNESS_NODE</code> at the executable.</p>
+          <h4>Prepare Node.js (optional)</h4>
+          <p>Only the DSH plugin compatibility layer needs Node.js 20+; point <code>LOCAL_HARNESS_NODE</code> at the executable if needed. Without Node, plugin features are disabled with a clear notice.</p>
         </div>
         <div class="step">
           <div class="n">3</div>
-          <h4>Configure plugins (optional)</h4>
-          <p>Enable the DSH plugin switch in Settings and add a local plugin folder from the manager window; start with the bundled example plugin.</p>
+          <h4>Try the new features</h4>
+          <p>Settings → Backends → Get a local backend; Settings title bar → Data to import/export sessions; DSH plugins stay off by default — enable them in Permissions and add a local plugin folder.</p>
         </div>
       </div>
     </div>
 
     <div class="band" style="margin-top:56px">
       <h2>Ready to try v1.0.6-BETA?</h2>
-      <p>Pre-release: the DSH plugin compatibility layer is experimental and does not guarantee every DSH plugin works.</p>
+      <p>Pre-release: the DSH plugin compatibility layer and cross-platform import are experimental / best-effort and do not guarantee every plugin or platform format works.</p>
       <div class="cta" style="justify-content:center">
         <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip" download>
           <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
