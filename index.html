@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Local Harness — 本地运行的桌面 Agent</title>
-<meta name="description" content="Local Harness 是一个本地优先的桌面 Agent：工作区自由读写，会话与日志全程可校验；执行子进程默认清洗环境并提供 macOS/Linux 窄口径沙箱，危险命令单独确认，可自定义禁止访问的文件夹；唯一对外通道是受限、可人工把控的云端搜索。支持 macOS / Windows / Linux，AGPL-3.0 开源。">
+<meta name="description" content="Local Harness 是一个本地优先的桌面 Agent：支持工作区读写、文档读取与生成、后台任务、长期记忆、历史回查、图像/视频生成与语音朗读；执行子进程默认清洗环境并提供 macOS/Linux 窄口径沙箱，危险命令单独确认，可自定义禁止访问的文件夹；支持本地模型与受限云端搜索，全程日志可校验。macOS / Windows / Linux，AGPL-3.0 开源。">
 <meta name="keywords" content="Local Harness,本地Agent,桌面Agent,本地优先,隐私,离线AI,执行沙箱,高危确认,禁止访问文件夹,审计日志,中文字体,AGPL,macOS,Windows,Linux">
 <meta name="author" content="Local Harness contributors">
 <meta name="robots" content="index, follow">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Local Harness">
 <meta property="og:title" content="Local Harness — 本地运行的桌面 Agent">
-<meta property="og:description" content="本地优先的桌面 Agent：工作区自由读写，执行有沙箱、危险操作单独确认，可自定义禁止访问的文件夹；全程可校验，唯一对外通道是受限、可人工把控的云端搜索。AGPL-3.0 开源。">
+<meta property="og:description" content="本地优先的桌面 Agent：工作区读写、文档与结构化文件、后台任务、长期记忆、历史回查、媒体生成与语音；执行有沙箱、危险操作单独确认，可自定义禁止访问的文件夹，全程可校验。AGPL-3.0 开源。">
 <meta property="og:url" content="https://lhdesk.com/">
 <meta property="og:image" content="https://lhdesk.com/assets/og-card-zh.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Local Harness — 本地运行的桌面 Agent">
-<meta name="twitter:description" content="本地优先的桌面 Agent：工作区自由读写，执行有沙箱、危险操作单独确认，可自定义禁止访问的文件夹；全程可校验，唯一对外通道是受限、可人工把控的云端搜索。AGPL-3.0 开源。">
+<meta name="twitter:description" content="本地优先的桌面 Agent：工作区读写、文档与结构化文件、后台任务、长期记忆、历史回查、媒体生成与语音；执行有沙箱、危险操作单独确认，可自定义禁止访问的文件夹，全程可校验。AGPL-3.0 开源。">
 <meta name="twitter:image" content="https://lhdesk.com/assets/og-card-zh.png">
 <meta name="twitter:image:alt" content="Local Harness — 本地运行的桌面 Agent">
 <script type="application/ld+json">
@@ -60,7 +60,7 @@
       "name": "Local Harness",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Windows, Linux",
-      "description": "Local Harness 是一个本地优先的桌面 Agent：工作区自由读写，会话与日志全程可校验；执行子进程默认清洗环境并提供 macOS/Linux 窄口径沙箱，危险命令单独确认，可自定义禁止访问的文件夹；唯一对外通道是受限、可人工把控的云端搜索。支持 macOS / Windows / Linux，AGPL-3.0 开源。",
+      "description": "Local Harness 是一个本地优先的桌面 Agent：支持工作区读写、文档读取与生成、后台任务、长期记忆、历史回查、图像/视频生成与语音朗读；执行子进程默认清洗环境并提供 macOS/Linux 窄口径沙箱，危险命令单独确认，可自定义禁止访问的文件夹；支持本地模型与受限云端搜索，全程日志可校验。macOS / Windows / Linux，AGPL-3.0 开源。",
       "license": "https://www.gnu.org/licenses/agpl-3.0.html",
       "url": "https://lhdesk.com/",
       "downloadUrl": "https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/latest/download/LocalHarness.zip",
@@ -99,7 +99,7 @@
     <div class="brand"><div class="logo-box"><img src="/assets/logo.png" width="128" height="128" alt="Local Harness logo"></div></div>
     <div>
       <h1>Local <span>Harness</span></h1>
-      <div class="tag">本地运行的桌面 Agent。工作区自由读写，关键路径有沙箱，危险操作单独确认；唯一对外通道是受限、可人工把控的云端搜索。</div>
+      <div class="tag">本地运行的桌面 Agent：聊天、读写文档、后台任务、长期记忆、媒体生成与语音；执行有沙箱、危险操作单独确认，关键路径全程审计；使用本地模型或受限、可人工把控的云端搜索。</div>
       <div class="cta">
         <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/latest/download/LocalHarness.zip" download>
           <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
@@ -133,7 +133,7 @@
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3"/></svg></div>
         <h3>本地运行</h3>
-        <p>工作区自由读写；对外仅有一个受限的云端搜索通道，需人工配置与确认。</p>
+        <p>工作区自由读写；对外仅有一个受限的云端搜索通道，需人工配置与确认；模型默认连接本机 OpenAI 兼容服务。</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 7.5-8 9-4.6-1.5-8-4-8-9V7l8-4z"/></svg></div>
@@ -143,12 +143,12 @@
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></div>
         <h3>多模态</h3>
-        <p>图片、视频自适应喂给模型；大视频自动抽帧；生图生视频产物自动预览。</p>
+        <p>图片、视频自适应喂给模型，大视频自动抽帧；支持文生图、图生图、文生视频/图生视频并在对话中自动预览；支持朗读与多语言语音。</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 10h8M8 14h5"/></svg></div>
         <h3>日志审计</h3>
-        <p>全部事件落盘、哈希链校验；关键词、源码、沙箱或自定义禁区拦截时主动告警并记审计；图形化筛选与导出，实时显示校验状态。</p>
+        <p>全部事件落盘、哈希链校验；关键词、源码、沙箱或自定义禁区拦截时主动告警并记审计；图形化筛选与导出，实时显示校验状态；静默异常限流落盘。</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
@@ -158,7 +158,63 @@
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></div>
         <h3>自包含打包</h3>
-        <p>可打包成含 Python 运行时的独立应用（已支持 macOS），零外部依赖，放哪都能双击启动。</p>
+        <p>可打包成含 Python 运行时的独立 macOS 应用，零外部依赖，放哪都能双击启动；Windows / Linux 提供一键启动脚本与快捷方式。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>不只是聊天，而是一套完整的本地工作台</h2>
+      <p>从对话、文档、任务到媒体与模型后台，能力默认按需开启</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+        <h3>后台任务与多代理</h3>
+        <p>子代理、后台命令与媒体任务统一在「任务」页管理；结果持久化并在重启后恢复，按发起会话投递，可随时取消、可设置超时。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 7.5-8 9-4.6-1.5-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>长期记忆与历史回查</h3>
+        <p>长期记忆分为 main / project / topic，写入门槛可设为逐条确认或待批准队列；历史会话可按关键词与序号只读回查，上下文压缩不丢原始记录。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg></div>
+        <h3>文档读取与生成</h3>
+        <p>read_document 读取 PDF / Word / PPT / Excel / HTML / EPUB 等格式；文件工具与 write_document 可生成文本、Markdown、HTML、DOCX、PPTX、XLSX 或 PDF。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10l3 2-3 2M13 14h4"/></svg></div>
+        <h3>媒体生成与语音</h3>
+        <p>支持 ComfyUI 与 OpenAI 兼容接口的文生图、图生图、文生视频/图生视频；三种语音引擎；本地模型可在媒体任务期间自动休眠与唤醒。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 8h.01M7 17h.01"/></svg></div>
+        <h3>模型与后端控制台</h3>
+        <p>本地 OpenAI 兼容模型或可选的受限云端搜索（ask_cloud）；后端控制台查看 ComfyUI / LM Studio / TTS 状态与已装模型，按声明命令启停、释放内存与查看日志。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 7.5-8 9-4.6-1.5-8-4-8-9V7l8-4z"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <h3>执行沙箱与高危确认</h3>
+        <p>run_bash / run_cmd / run_python 默认不注册；开启后逐条确认，关键词与源码闸门先行拦截；macOS/Linux 提供窄口径执行沙箱（环境清洗 + 敏感路径拒绝）；高危命令单独红色确认。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div>
+        <h3>技能系统</h3>
+        <p>14 个内置技能覆盖后台任务、安全执行、写技能、结构化文档、联网检索、记忆卫生与续写方法；可在「技能」页管理信任状态，也可按需新建技能（需确认）。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+        <h3>权限按需开启</h3>
+        <p>六个默认关闭的权限开关：全文件访问、代码执行、写 skill、web_fetch、MCP（BETA）、后端控制；保存后热更新，高风险操作逐次确认。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 3z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>对话与输入体验</h3>
+        <p>会话列表、拖拽上传与内联文件胶囊、图片/视频自动适配、长会话分页加载与工具块折叠释放、会话专属文件夹、实时错误与拦截提示。</p>
       </div>
     </div>
   </div>
