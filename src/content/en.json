@@ -88,7 +88,16 @@
     "more.8.t": "Opt-in permissions",
     "more.8.d": "Six switches default to off: full file access, code execution, skill authoring, web_fetch, MCP (BETA) and backend control; changes apply live and high-risk actions require per-call confirmation.",
     "more.9.t": "Chat & input experience",
-    "more.9.d": "Session list, drag-and-drop uploads with inline file chips, automatic image/video handling, paginated long chats with collapsible tool blocks, per-session folders and live error/blocking notices."
+    "more.9.d": "Session list, drag-and-drop uploads with inline file chips, automatic image/video handling, paginated long chats with collapsible tool blocks, per-session folders and live error/blocking notices.",
+    "pre.kicker": "PRE-RELEASE · v1.0.6-BETA",
+    "pre.title": "v1.0.6-BETA: experimental DSH / Cordis plugin compatibility layer",
+    "pre.desc": "Built on the stable v1.0.5 release, v1.0.6-BETA adds a separate Node sidecar that loads DSH-style plugins and exposes tools registered via defineTool to Local Harness; the master switch is off by default and every call still needs manual confirmation.",
+    "pre.p1": "Compatible host: apply(ctx) / default object / Service subclass, defineTool, and tools / logger / workspace / storage / scheduler services",
+    "pre.p2": "GUI “Manage DSH plugins (BETA)”: add local plugin folders, enable/disable, reload, view state and errors",
+    "pre.p3": "Same governance chain: manual confirmation + keyword / source / blocked-folder gates + untrusted result blocks + audit",
+    "pre.p4": "Requires Node.js 20+; no TypeScript source or UI extension points, not every plugin is compatible; plugin processes run outside the exec sandbox",
+    "pre.cta": "View v1.0.6-BETA notes",
+    "pre.release": "GitHub pre-release"
   },
   "version": {
     "beta.back": "Back to home",

@@ -237,6 +237,8 @@ def generate() -> tuple[dict[str, str], dict[str, str]]:
         })
         if page["key"] == "home":
             page_vars["VERSION_URL"] = "/v1.0.5/" if page["lang"] == "zh" else "/en/v1.0.5/"
+            page_vars["PRE_DETAIL_URL"] = "/v1.0.6-beta/" if page["lang"] == "zh" else "/en/v1.0.6-beta/"
+            page_vars["PRE_RELEASE_URL"] = V106_RELEASE_PAGE
         else:
             page_vars["HOME_URL"] = "/" if page["lang"] == "zh" else "/en/"
             if page["key"] == "v106":

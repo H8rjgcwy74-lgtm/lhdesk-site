@@ -250,6 +250,30 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <div class="pre-box">
+      <div class="pre-kicker">PRE-RELEASE · v1.0.6-BETA</div>
+      <h2>v1.0.6-BETA: experimental DSH / Cordis plugin compatibility layer</h2>
+      <p class="lead">Built on the stable v1.0.5 release, v1.0.6-BETA adds a separate Node sidecar that loads DSH-style plugins and exposes tools registered via defineTool to Local Harness; the master switch is off by default and every call still needs manual confirmation.</p>
+      <ul class="pre-list">
+        <li>Compatible host: apply(ctx) / default object / Service subclass, defineTool, and tools / logger / workspace / storage / scheduler services</li>
+        <li>GUI “Manage DSH plugins (BETA)”: add local plugin folders, enable/disable, reload, view state and errors</li>
+        <li>Same governance chain: manual confirmation + keyword / source / blocked-folder gates + untrusted result blocks + audit</li>
+        <li>Requires Node.js 20+; no TypeScript source or UI extension points, not every plugin is compatible; plugin processes run outside the exec sandbox</li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-primary" href="/en/v1.0.6-beta/">
+          <span>View v1.0.6-BETA notes</span>
+        </a>
+        <a class="btn btn-ghost" style="border-color:var(--line);color:var(--navy)" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/tag/v1.0.6-BETA" target="_blank" rel="noopener">
+          <span>GitHub pre-release</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">Local Harness · open source under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL-3.0</a> · <a href="https://github.com/H8rjgcwy74-lgtm/LocalHarness" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
