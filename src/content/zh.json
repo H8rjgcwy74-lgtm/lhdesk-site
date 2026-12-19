@@ -89,15 +89,7 @@
     "more.8.d": "六个默认关闭的权限开关：全文件访问、代码执行、写 skill、web_fetch、MCP（BETA）、后端控制；保存后热更新，高风险操作逐次确认。",
     "more.9.t": "对话与输入体验",
     "more.9.d": "会话列表、拖拽上传与内联文件胶囊、图片/视频自动适配、长会话分页加载与工具块折叠释放、会话专属文件夹、实时错误与拦截提示。",
-    "pre.kicker": "预发布 · v1.0.6-BETA",
-    "pre.title": "v1.0.6-BETA：实验性 DSH / Cordis 插件兼容层",
-    "pre.desc": "在 v1.0.5 正式版的基础上，v1.0.6-BETA 新增独立的 Node sidecar，用于加载 DSH 风格插件，并把通过 defineTool 注册的工具接入 LocalHarness；总开关默认关闭，每次调用仍需人工确认。",
-    "pre.p1": "兼容宿主：apply(ctx) / 默认对象 / Service 子类、defineTool，以及 tools / logger / workspace / storage / scheduler 服务",
-    "pre.p2": "GUI「管理 DSH 插件（BETA）」：添加本地插件目录、启用/停用、重新加载、查看状态与错误",
-    "pre.p3": "安全治理延续：人工确认 + 关键词 / 源码 / 禁止文件夹闸门 + 不可信结果块 + 审计",
-    "pre.p4": "需要系统已安装 Node.js 20+；不支持 TypeScript 源码与 UI 扩展点，不保证兼容全部插件；插件进程不受执行沙箱约束",
-    "pre.cta": "查看 v1.0.6-BETA 说明",
-    "pre.release": "GitHub 预发布"
+    "band.pre": "看看预发布"
   },
   "version": {
     "beta.back": "返回首页",
