@@ -106,7 +106,7 @@
   <div class="wrap beta-hero-inner">
     <div class="beta-kicker">PRE-RELEASE · v1.0.6-BETA</div>
     <h1>v1.0.6-BETA</h1>
-    <div class="tag">This pre-release update adds an experimental DSH / Cordis plugin compatibility layer, a local backend guide, audit-chain external anchor + HMAC and dual-write consistency, session import/export (including DeepSeek / ChatGPT / Claude / generic JSON·JSONL) and UI refinements. MCP stays BETA.</div>
+    <div class="tag">This pre-release update adds an experimental DSH / Cordis plugin compatibility layer, a local backend guide, audit-chain external anchor + HMAC and dual-write consistency, session import/export (including DeepSeek / ChatGPT / Claude / generic JSON·JSONL), an off-by-default suspected prompt-poisoning warning (independent observer + canary decoys) and UI refinements. MCP stays BETA.</div>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip" download>
         <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
@@ -164,7 +164,7 @@
           <tr>
             <td>Security hardening</td>
             <td>Keyword / source / blocked folders / sandbox</td>
-            <td>All DSH/MCP input_schema fields wrapped as untrusted data; DSH dangling symlink rejection; Linux thread environ masking; backend probes reject redirects</td>
+            <td>All DSH/MCP input_schema fields wrapped as untrusted data; DSH dangling symlink rejection; Linux thread environ masking; backend probes reject redirects; suspected prompt-poisoning warning (off by default, observer + canaries)</td>
           </tr>
           <tr>
             <td>Session data</td>
@@ -209,12 +209,12 @@
         <div class="beta-card">
           <span class="k">05</span>
           <h3>Security and sandbox details</h3>
-          <p>All DSH/MCP input_schema descriptions, property names, enums, defaults and examples are treated as untrusted data and restored before execution; DSH rejects dangling symlink writes and opens files with O_NOFOLLOW; narrow macOS seatbelt / Linux bwrap sandbox; Linux masks GUI thread environ paths; anchor/key writes use fsync and keychain secrets never appear in argv; DSH calls receive a real AbortSignal with a 120 s default timeout and Stop cancellation, arguments are validated against the plugin&#x27;s original JSON Schema subset before execute, and a sidecar blocked synchronously is recycled after the post-timeout health check fails.</p>
+          <p>All DSH/MCP input_schema descriptions, property names, enums, defaults and examples are treated as untrusted data and restored before execution; DSH rejects dangling symlink writes and opens files with O_NOFOLLOW; narrow macOS seatbelt / Linux bwrap sandbox; Linux masks GUI thread environ paths; anchor/key writes use fsync and keychain secrets never appear in argv; DSH calls receive a real AbortSignal with a 120 s default timeout and Stop cancellation, arguments are validated against the plugin&#x27;s original JSON Schema subset before execute, and a sidecar blocked synchronously is recycled after the post-timeout health check fails; adds an off-by-default suspected prompt-poisoning warning — after untrusted content was read, guarded actions are reviewed by an independent observer (high upgrades the confirm bar to a red warning), and canary decoy hits warn directly (advisory only, not a replacement for confirmation or sandboxing).</p>
         </div>
         <div class="beta-card">
           <span class="k">06</span>
           <h3>UI polish and verification</h3>
-          <p>Data management dialog has import above export; the Settings title-bar button fits its label; backend page uses two cards like the model page; backend cards are ordered LLM → ComfyUI → TTS with proper casing. Local beta passes 142 tests (2 platform skipped, including DSH timeout/cancel/schema regressions); stable line passes 101 tests.</p>
+          <p>Data management dialog has import above export; the Settings title-bar button fits its label; backend page uses two cards like the model page; backend cards are ordered LLM → ComfyUI → TTS with proper casing; poison-warning settings are laid out on separate rows without clipping. Local beta passes 150 tests (2 platform skipped, including DSH and poison-guard regressions); stable line passes 101 tests.</p>
         </div>
       </div>
       <p class="beta-extra">MCP stays BETA (off by default; server processes run outside the exec sandbox). DSH plugins and cross-platform import are experimental / best-effort; Windows kernel sandbox and scheduled tasks are not included yet.</p>

@@ -106,7 +106,7 @@
   <div class="wrap beta-hero-inner">
     <div class="beta-kicker">PRE-RELEASE · v1.0.6-BETA</div>
     <h1>v1.0.6-BETA</h1>
-    <div class="tag">本次预发布更新：实验性 DSH / Cordis 插件兼容层、获取本地后端、审计链外部锚定 + HMAC 与双写一致性、会话导入导出（含 DeepSeek / ChatGPT / Claude / 通用 JSON·JSONL）以及数据管理与后端界面优化；MCP 继续以 BETA 提供。</div>
+    <div class="tag">本次预发布更新：实验性 DSH / Cordis 插件兼容层、获取本地后端、审计链外部锚定 + HMAC 与双写一致性、会话导入导出（含 DeepSeek / ChatGPT / Claude / 通用 JSON·JSONL）、默认关闭的疑似被投毒警告（独立观察员 + 蜜罐诱饵）以及数据管理与后端界面优化；MCP 继续以 BETA 提供。</div>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip" download>
         <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
@@ -164,7 +164,7 @@
           <tr>
             <td>安全加固</td>
             <td>关键词 / 源码 / 禁止文件夹 / 沙箱</td>
-            <td>DSH/MCP schema 全字段不可信包裹；DSH 悬空软链拒绝；Linux 线程 environ 遮蔽；后端探活拒绝重定向</td>
+            <td>DSH/MCP schema 全字段不可信包裹；DSH 悬空软链拒绝；Linux 线程 environ 遮蔽；后端探活拒绝重定向；疑似被投毒警告（默认关，观察员 + 蜜罐）</td>
           </tr>
           <tr>
             <td>会话数据</td>
@@ -209,12 +209,12 @@
         <div class="beta-card">
           <span class="k">05</span>
           <h3>安全治理与沙箱细节</h3>
-          <p>DSH/MCP input_schema 的字段说明、属性名、enum/default/examples 全部按不可信数据处理并在执行前还原；DSH 悬空软链写入拒绝、O_NOFOLLOW 打开；macOS seatbelt / Linux bwrap 窄口径沙箱；Linux 遮蔽 GUI 线程 environ；锚点/密钥 fsync 原子写，钥匙串密钥不落命令行参数；DSH 调用传入真实 AbortSignal、默认 120 秒超时、停止按钮可取消，参数按插件原始 JSON Schema 子集在 execute 前校验，同步阻塞事件循环的 sidecar 超时后自动重启。</p>
+          <p>DSH/MCP input_schema 的字段说明、属性名、enum/default/examples 全部按不可信数据处理并在执行前还原；DSH 悬空软链写入拒绝、O_NOFOLLOW 打开；macOS seatbelt / Linux bwrap 窄口径沙箱；Linux 遮蔽 GUI 线程 environ；锚点/密钥 fsync 原子写，钥匙串密钥不落命令行参数；DSH 调用传入真实 AbortSignal、默认 120 秒超时、停止按钮可取消，参数按插件原始 JSON Schema 子集在 execute 前校验，同步阻塞事件循环的 sidecar 超时后自动重启；新增默认关闭的疑似被投毒警告：会话读过不可信内容且即将执行高风险动作时由独立观察员评审，高风险时把确认条升级为红色警告，蜜罐诱饵命中直接警告（仅作提示，不替代确认与沙箱）。</p>
         </div>
         <div class="beta-card">
           <span class="k">06</span>
           <h3>界面优化与验证</h3>
-          <p>数据管理弹窗导入在上、导出在下；设置标题栏按钮完整显示；后端卡片与模型页同款双卡片；后端卡片顺序 LLM → ComfyUI → TTS 并修正大小写。本地 beta 142 项测试通过（2 项平台跳过，含 DSH 超时/取消/schema 校验回归），稳定版 101 项通过。</p>
+          <p>数据管理弹窗导入在上、导出在下；设置标题栏按钮完整显示；后端卡片与模型页同款双卡片；后端卡片顺序 LLM → ComfyUI → TTS 并修正大小写；投毒警告设置项分行显示不溢出。本地 beta 150 项测试通过（2 项平台跳过，含 DSH 与投毒警告回归），稳定版 101 项通过。</p>
         </div>
       </div>
       <p class="beta-extra">MCP 继续以 BETA 提供（默认关闭；server 不受执行沙箱约束）；DSH 插件与跨平台导入属实验性/尽力映射功能，Windows 内核沙箱与定时任务暂未包含。</p>
