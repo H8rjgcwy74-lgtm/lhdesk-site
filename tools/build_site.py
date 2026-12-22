@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://lhdesk.com"
 VERSION = "1.0.5"
 LAST_MOD = "2026-12-19"
+V106_MOD = "2026-12-22"
 STABLE_DOWNLOAD = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/"
                    "releases/latest/download/LocalHarness.zip")
 PRE_DOWNLOAD = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
@@ -164,7 +165,7 @@ def jsonld(page: dict, content: dict, meta: dict) -> str:
                     "description": meta["description"],
                     "inLanguage": in_lang,
                     "datePublished": LAST_MOD,
-                    "dateModified": LAST_MOD,
+                    "dateModified": V106_MOD if page.get("key") == "v106" else LAST_MOD,
                     "author": {"@type": "Organization", "name": "Local Harness contributors"},
                     "publisher": {
                         "@type": "Organization",
@@ -174,7 +175,7 @@ def jsonld(page: dict, content: dict, meta: dict) -> str:
                     "mainEntityOfPage": {"@type": "WebPage", "@id": absurl(page["url"])},
                     "image": SITE + "/assets/" + meta["og_image"],
                     "about": {"@type": "SoftwareApplication", "name": "Local Harness",
-                              "softwareVersion": VERSION},
+                              "softwareVersion": "1.0.6-BETA" if page.get("key") == "v106" else VERSION},
                     "isPartOf": {"@id": SITE + "/#website"},
                 },
             ],
@@ -189,7 +190,7 @@ def build_sitemap() -> str:
     for p in PAGES:
         out.append("  <url>")
         out.append(f"    <loc>{absurl(p['url'])}</loc>")
-        out.append(f"    <lastmod>{LAST_MOD}</lastmod>")
+        out.append(f"    <lastmod>{V106_MOD if p.get('key') == 'v106' else LAST_MOD}</lastmod>")
         out.append(f"    <xhtml:link rel=\"alternate\" hreflang=\"zh-CN\" href=\"{absurl(p['zh'])}\"/>")
         out.append(f"    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{absurl(p['en'])}\"/>")
         out.append(f"    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"{absurl(p['xdefault'])}\"/>")
@@ -443,7 +444,7 @@ def validate(outputs: dict[str, str], page_meta: dict[str, dict], content: dict)
                 "x-default": absurl(p["xdefault"])}
         if got != want:
             raise BuildError(f"sitemap alternates mismatch for {p['url']}: {got}")
-        if u.findtext("sm:lastmod", namespaces=ns) != LAST_MOD:
+        if u.findtext("sm:lastmod", namespaces=ns) != (V106_MOD if p.get("key") == "v106" else LAST_MOD):
             raise BuildError("sitemap lastmod mismatch")
 
     # robots

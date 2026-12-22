@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Local Harness v1.0.6-BETA 预发布 — DSH 插件兼容、会话导入导出与审计加固</title>
-<meta name="description" content="Local Harness v1.0.6-BETA 预发布说明：新增实验性 DSH / Cordis 插件兼容层、获取本地后端、审计链外部锚定 + HMAC、会话导入导出（含 DeepSeek / ChatGPT / Claude / 通用格式），以及界面优化与多项安全修复；MCP 继续以 BETA 提供。">
-<meta name="keywords" content="Local Harness v1.0.6-BETA,预发布,DSH插件,Cordis,插件兼容,本地后端,会话导入导出,审计链,DeepSeek导入,ChatGPT导入,Claude导入,MCP,AGPL,桌面Agent">
+<title>Local Harness v1.0.6-BETA 预发布 — Windows 沙箱、应用更新与插件兼容</title>
+<meta name="description" content="Local Harness v1.0.6-BETA 预发布说明：新增 Windows 执行沙箱与 Unix strict 沙箱、应用内更新器与垃圾清理、实验性 DSH / Cordis 插件兼容层、审计链外部锚定 + HMAC、会话导入导出与获取本地后端，含疑似被投毒警告、闹钟/多会话并发与输入法渲染修复；MCP、DSH 插件与投毒警告继续以 BETA 提供。">
+<meta name="keywords" content="Local Harness v1.0.6-BETA,预发布,Windows沙箱,AppContainer,受限令牌,Unix strict沙箱,应用更新器,垃圾清理,DSH插件,Cordis,插件兼容,本地后端,会话导入导出,审计链,DeepSeek导入,ChatGPT导入,Claude导入,MCP,投毒警告,AGPL,桌面Agent">
 <meta name="author" content="Local Harness contributors">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#122A47">
@@ -18,8 +18,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Local Harness">
-<meta property="og:title" content="Local Harness v1.0.6-BETA 预发布 — 插件兼容、会话导入导出与审计加固">
-<meta property="og:description" content="v1.0.6-BETA：DSH/Cordis 插件兼容层、获取本地后端、审计链 HMAC + 外部锚定、会话导入导出（DeepSeek / ChatGPT / Claude / 通用 JSON·JSONL）与安全加固。">
+<meta property="og:title" content="Local Harness v1.0.6-BETA 预发布 — Windows 沙箱、应用更新与插件兼容">
+<meta property="og:description" content="v1.0.6-BETA：Windows 执行沙箱与 Unix strict 沙箱、应用内检查更新与垃圾清理、DSH/Cordis 插件兼容层（BETA）、审计链 HMAC + 外部锚定、会话导入导出、本地后端指引与默认关闭的投毒警告；MCP 继续 BETA。">
 <meta property="og:url" content="https://lhdesk.com/v1.0.6-beta/">
 <meta property="og:image" content="https://lhdesk.com/assets/og-card-zh.png">
 <meta property="og:image:width" content="1200">
@@ -28,8 +28,8 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Local Harness v1.0.6-BETA 预发布 — 插件兼容、会话导入导出与审计加固">
-<meta name="twitter:description" content="v1.0.6-BETA：DSH/Cordis 插件兼容层、获取本地后端、审计链 HMAC + 外部锚定、会话导入导出（DeepSeek / ChatGPT / Claude / 通用 JSON·JSONL）与安全加固。">
+<meta name="twitter:title" content="Local Harness v1.0.6-BETA 预发布 — Windows 沙箱、应用更新与插件兼容">
+<meta name="twitter:description" content="v1.0.6-BETA：Windows 执行沙箱与 Unix strict 沙箱、应用内检查更新与垃圾清理、DSH/Cordis 插件兼容层（BETA）、审计链 HMAC + 外部锚定、会话导入导出、本地后端指引与默认关闭的投毒警告；MCP 继续 BETA。">
 <meta name="twitter:image" content="https://lhdesk.com/assets/og-card-zh.png">
 <meta name="twitter:image:alt" content="Local Harness v1.0.6-BETA 预发布">
 <script type="application/ld+json">
@@ -55,11 +55,11 @@
     },
     {
       "@type": "Article",
-      "headline": "Local Harness v1.0.6-BETA 预发布 — DSH 插件兼容、会话导入导出与审计加固",
-      "description": "Local Harness v1.0.6-BETA 预发布说明：新增实验性 DSH / Cordis 插件兼容层、获取本地后端、审计链外部锚定 + HMAC、会话导入导出（含 DeepSeek / ChatGPT / Claude / 通用格式），以及界面优化与多项安全修复；MCP 继续以 BETA 提供。",
+      "headline": "Local Harness v1.0.6-BETA 预发布 — Windows 沙箱、应用更新与插件兼容",
+      "description": "Local Harness v1.0.6-BETA 预发布说明：新增 Windows 执行沙箱与 Unix strict 沙箱、应用内更新器与垃圾清理、实验性 DSH / Cordis 插件兼容层、审计链外部锚定 + HMAC、会话导入导出与获取本地后端，含疑似被投毒警告、闹钟/多会话并发与输入法渲染修复；MCP、DSH 插件与投毒警告继续以 BETA 提供。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-19",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-22",
       "author": {
         "@type": "Organization",
         "name": "Local Harness contributors"
@@ -80,7 +80,7 @@
       "about": {
         "@type": "SoftwareApplication",
         "name": "Local Harness",
-        "softwareVersion": "1.0.5"
+        "softwareVersion": "1.0.6-BETA"
       },
       "isPartOf": {
         "@id": "https://lhdesk.com/#website"
@@ -106,7 +106,7 @@
   <div class="wrap beta-hero-inner">
     <div class="beta-kicker">PRE-RELEASE · v1.0.6-BETA</div>
     <h1>v1.0.6-BETA</h1>
-    <div class="tag">本次预发布更新：实验性 DSH / Cordis 插件兼容层、获取本地后端、审计链外部锚定 + HMAC 与双写一致性、会话导入导出（含 DeepSeek / ChatGPT / Claude / 通用 JSON·JSONL）、默认关闭的疑似被投毒警告（独立观察员 + 蜜罐诱饵）以及数据管理与后端界面优化；MCP 继续以 BETA 提供。</div>
+    <div class="tag">本次预发布更新：Windows 执行沙箱与 Unix strict 沙箱、应用内检查更新与垃圾清理、实验性 DSH / Cordis 插件兼容层、获取本地后端、审计链外部锚定 + HMAC 与双写一致性、会话导入导出（含 DeepSeek / ChatGPT / Claude / 通用 JSON·JSONL）、默认关闭的疑似被投毒警告、闹钟/多会话并发与中文输入法渲染修复；MCP、DSH 插件与投毒警告继续以 BETA 提供。</div>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip" download>
         <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
@@ -116,7 +116,7 @@
         <span>Release 说明</span>
       </a>
     </div>
-    <p class="beta-warning">预发布版本：DSH 插件以用户权限运行且不受执行沙箱约束，只加载可信插件；跨平台导入只解析本地导出文件，请只导入可信来源。</p>
+    <p class="beta-warning">预发布版本：DSH 插件与 MCP server 以用户权限运行、不受执行沙箱约束，只加载 / 连接可信来源；投毒警告默认关闭且仅作提示；跨平台导入只解析本地导出文件，请只导入可信来源。</p>
   </div>
 </header>
 
@@ -124,7 +124,7 @@
   <div class="wrap">
     <div class="sec-h">
       <h2>和 v1.0.5 比，多了什么</h2>
-      <p>预发布功能批次：插件兼容、本地后端、审计加固、会话迁移与安全修复</p>
+      <p>预发布功能批次：Windows/Unix 沙箱加固、应用更新与清理、插件兼容、本地后端、审计加固、会话迁移与输入体验修复</p>
     </div>
     <div class="beta-table-wrap">
       <table class="beta-table">
@@ -137,34 +137,34 @@
         </thead>
         <tbody>
           <tr>
-            <td>界面与数据管理</td>
+            <td>界面、维护与输入</td>
             <td>设置页 7 个子页；后端单卡片</td>
-            <td>数据管理弹窗（会话导入/导出）；获取本地后端独立卡片；后端卡片按 LLM → ComfyUI → TTS 排序并修正大小写</td>
+            <td>设置页 8 个子页（新增「维护」：检查更新 / 清理应用垃圾）；数据管理弹窗（会话导入/导出）；获取本地后端独立卡片；后端卡片按 LLM → ComfyUI → TTS 排序；修复中文输入法拼音预编辑消失</td>
           </tr>
           <tr>
             <td>DSH 插件（BETA）</td>
             <td>无</td>
-            <td>独立 Node sidecar + Cordis 兼容宿主（Context / Service / defineTool / tools / workspace / storage / scheduler）；同步/异步路径均做软链逃逸检查；调用支持 AbortSignal、120 秒超时、停止取消与参数 schema 校验</td>
+            <td>独立 Node sidecar + Cordis 兼容宿主（Context / Service / defineTool / tools / workspace / storage / scheduler）；同步/异步路径均做软链逃逸检查；调用支持 AbortSignal、120 秒超时、停止取消与参数 schema 校验；默认关、环境已按 sanitize_env 清洗</td>
           </tr>
           <tr>
-            <td>配置文件</td>
-            <td>mcp.json</td>
-            <td>新增 plugins.json（0600，agent 不可读写）与 plugin_logs/</td>
+            <td>应用更新与清理</td>
+            <td>无内置更新器 / 清理按钮</td>
+            <td>设置 → 维护：同时检查 GitHub main / beta，固定目标 commit，只从 HTTPS 白名单主机下载并重建 git tree SHA 校验；独立更新器等待主程序退出后替换并重启；源码模式同步源码，macOS 打包版更新源码 + 按需装依赖 + 重打包并原子切换 .app（失败回滚）。垃圾清理先扫描预览再确认，只清构建产物、旧 .app、缓存、旧更新残留与备份，保留源码 / .venv / .env / data / 当前应用</td>
           </tr>
           <tr>
             <td>本地后端获取</td>
             <td>仅探活 / 启停</td>
-            <td>新增「获取本地后端」：探测 LM Studio / Ollama / llama.cpp / vLLM / ComfyUI，一键填地址、官方链接、复制安装命令、让助手帮我装</td>
+            <td>新增「获取本地后端」：探测 LM Studio / Ollama / llama.cpp / vLLM / ComfyUI，一键填地址、官方链接、复制安装命令、让助手帮我装；不自动下载或安装</td>
           </tr>
           <tr>
             <td>审计链</td>
             <td>单哈希链，仅校验 SQLite，无截断检测</td>
-            <td>JSONL 主 + SQLite 镜像双写一致性；HMAC + data/ 之外的外部锚点；检测截断/回滚；旧日志自动迁移</td>
+            <td>JSONL 主 + SQLite 镜像双写一致性；HMAC + data/ 之外的外部锚点；检测截断/回滚；旧日志自动迁移并一次性补签，之后校验通过统一显示绿色「链校验通过 · N 条」；写入失败或链异常可见告警</td>
           </tr>
           <tr>
             <td>安全加固</td>
             <td>关键词 / 源码 / 禁止文件夹 / 沙箱</td>
-            <td>DSH/MCP schema 全字段不可信包裹；DSH 悬空软链拒绝；Linux 线程 environ 遮蔽；后端探活拒绝重定向；疑似被投毒警告（默认关，观察员 + 蜜罐）</td>
+            <td>DSH/MCP schema 全字段不可信包裹；DSH 悬空软链拒绝；macOS seatbelt / Linux bwrap 窄口径沙箱 + Unix strict 允许列表模式 + 额外授权文件夹；Windows AppContainer 首选与受限令牌降级（运行期临时 DENY 读、结束后恢复，可加额外授权文件夹）；后端探活拒绝重定向；Linux 遮蔽 GUI 线程 environ；默认关闭的疑似被投毒警告（观察员 + 蜜罐）</td>
           </tr>
           <tr>
             <td>会话数据</td>
@@ -174,7 +174,7 @@
           <tr>
             <td>平台与依赖</td>
             <td>macOS / Windows / Linux</td>
-            <td>同上；DSH 需系统 Node.js 20+（可用 LOCAL_HARNESS_NODE 指定）；Windows 内核沙箱与定时任务暂未包含</td>
+            <td>同上；Windows 执行沙箱已包含（AppContainer / 受限令牌降级）；DSH 需系统 Node.js 20+（可用 LOCAL_HARNESS_NODE 指定）；macOS 打包版应用内更新要求构建时源码目录与 .venv（含 PyInstaller）仍在</td>
           </tr>
         </tbody>
       </table>
@@ -189,17 +189,17 @@
         <div class="beta-card">
           <span class="k">01</span>
           <h3>DSH / Cordis 插件兼容层（BETA）</h3>
-          <p>独立 Node sidecar 加载 DSH 风格插件，映射 @deepseek-ai/cordis 与 @deepseek-ai/dsh-tools 到本地 shim（Context / Service / defineTool / tools / workspace / storage / scheduler）；每次调用人工确认并过关键词、源码、禁止文件夹闸门，结果包不可信数据块；示例 examples/dsh_plugins/hello-world。</p>
+          <p>独立 Node sidecar 加载 DSH 风格插件，映射 @deepseek-ai/cordis 与 @deepseek-ai/dsh-tools 到本地 shim（Context / Service / defineTool / tools / workspace / storage / scheduler）；每次调用人工确认并过关键词、源码、禁止文件夹闸门，结果包不可信数据块；调用支持真实 AbortSignal、默认 120 秒超时、停止取消、原始 JSON Schema 子集校验，同步阻塞时超时自动重启 sidecar；环境已按 sanitize_env 清洗；默认关闭、无内核沙箱，只加载可信插件；示例 examples/dsh_plugins/hello-world。</p>
         </div>
         <div class="beta-card">
           <span class="k">02</span>
-          <h3>获取本地后端</h3>
-          <p>设置 → 后端下方独立卡片：探测 LM Studio / Ollama / llama.cpp / vLLM / ComfyUI 的运行状态与安装路径；运行中可一键填入 LOCAL_BASE_URL / MEDIA_BASE_URL；未安装提供打开官网 / GitHub、复制安装命令与「让助手帮我装」（只在已有语言模型运行时显示）。不做应用内自动下载安装。</p>
+          <h3>应用内更新与垃圾清理</h3>
+          <p>设置 → 维护新增两块。检查更新同时查看 GitHub main（稳定）与 beta（测试）分支，固定目标 commit，只接受 api.github.com / github.com / codeload.github.com 的 HTTPS 请求；下载归档后重建 git tree SHA 与固定提交比对。确认后主程序退出，独立更新器替换源码并重启；macOS 打包版会更新源码、按需安装依赖并重新打包，原子切换 .app 并保留回滚。清理应用垃圾先列出 build/、dist/build-*、旧 .app、.pyi_cache、__pycache__、PyInstaller 缓存、旧临时目录、更新器暂存/备份与旧安装备份，再确认删除；不碰源码、.venv、.env、data 与当前运行应用。</p>
         </div>
         <div class="beta-card">
           <span class="k">03</span>
           <h3>审计链完整性加固</h3>
-          <p>JSONL 为主记录（HMAC 签名）、SQLite 为镜像并自动补齐；verify_chain 同时核对两份记录与链，检测修改、中间删除、双写不一致；外部锚点放在 data/ 之外，发现尾部截断与回滚；旧日志首次启动自动迁移；写入失败或链异常会标记降级并在界面告警。</p>
+          <p>JSONL 为主记录（HMAC 签名）、SQLite 为镜像并自动补齐；verify_chain 同时核对两份记录与链，检测修改、中间删除、双写不一致；外部锚点放在 data/ 之外，发现尾部截断与回滚；旧日志首次启动自动迁移并完成一次性补签，历史保留在签名锚点/审计事件中，界面校验通过统一显示绿色「链校验通过 · N 条」；写入失败或链异常会标记降级并在界面告警。</p>
         </div>
         <div class="beta-card">
           <span class="k">04</span>
@@ -208,28 +208,28 @@
         </div>
         <div class="beta-card">
           <span class="k">05</span>
-          <h3>安全治理与沙箱细节</h3>
-          <p>DSH/MCP input_schema 的字段说明、属性名、enum/default/examples 全部按不可信数据处理并在执行前还原；DSH 悬空软链写入拒绝、O_NOFOLLOW 打开；macOS seatbelt / Linux bwrap 窄口径沙箱；Linux 遮蔽 GUI 线程 environ；锚点/密钥 fsync 原子写，钥匙串密钥不落命令行参数；DSH 调用传入真实 AbortSignal、默认 120 秒超时、停止按钮可取消，参数按插件原始 JSON Schema 子集在 execute 前校验，同步阻塞事件循环的 sidecar 超时后自动重启；新增默认关闭的疑似被投毒警告：会话读过不可信内容且即将执行高风险动作时由独立观察员评审，高风险时把确认条升级为红色警告，蜜罐诱饵命中直接警告（仅作提示，不替代确认与沙箱）。</p>
+          <h3>安全治理与沙箱加固</h3>
+          <p>DSH/MCP input_schema 的字段说明、属性名、enum/default/examples 全部按不可信数据处理并在执行前还原；DSH 悬空软链写入拒绝、O_NOFOLLOW 打开；macOS seatbelt / Linux bwrap 窄口径沙箱，新增 Unix strict 允许列表模式与沙箱额外授权文件夹；Windows 新增执行沙箱：优先 AppContainer，受限令牌降级时结合登录/合成 SID 授权、deny INTERACTIVE 与运行期临时 DENY(read) 隔离受保护路径（退出/超时恢复，期间同用户 GUI 也不能读受保护路径），支持额外读写/只读文件夹；Linux 遮蔽 GUI 线程 environ；锚点/密钥 fsync 原子写，钥匙串密钥不落命令行参数；新增默认关闭的疑似被投毒警告：会话读过不可信内容且即将执行高风险动作时由独立观察员评审，高风险时把确认条升级为红色警告，蜜罐诱饵命中直接警告（仅作提示，不替代确认与沙箱）。</p>
         </div>
         <div class="beta-card">
           <span class="k">06</span>
-          <h3>界面优化与验证</h3>
-          <p>数据管理弹窗导入在上、导出在下；设置标题栏按钮完整显示；后端卡片与模型页同款双卡片；后端卡片顺序 LLM → ComfyUI → TTS 并修正大小写；投毒警告设置项分行显示不溢出。本地 beta 150 项测试通过（2 项平台跳过，含 DSH 与投毒警告回归），稳定版 101 项通过。</p>
+          <h3>本地后端、界面与验证</h3>
+          <p>设置 → 后端下方独立卡片「获取本地后端」：探测 LM Studio / Ollama / llama.cpp / vLLM / ComfyUI 的运行状态与安装路径；运行中可一键填入 LOCAL_BASE_URL / MEDIA_BASE_URL；未安装提供官网 / GitHub、复制安装命令与「让助手帮我装」（仅已有语言模型运行时显示）。设置页扩为 8 个子页并新增「维护」，子页签更紧凑；修复中文输入法拼音预编辑消失；新增后台闹钟（set_alarm / list_alarms / cancel_alarm）与多会话并发运行、结果按发起会话路由。本地全量 239 项测试（25 项按平台/环境跳过），含更新器、清理器、Windows 沙箱、DSH 与投毒警告回归。</p>
         </div>
       </div>
-      <p class="beta-extra">MCP 继续以 BETA 提供（默认关闭；server 不受执行沙箱约束）；DSH 插件与跨平台导入属实验性/尽力映射功能，Windows 内核沙箱与定时任务暂未包含。</p>
+      <p class="beta-extra">MCP 继续以 BETA 提供（默认关闭、仅本地 stdio；server 不受执行沙箱约束）；DSH 插件（BETA，实验性）与跨平台导入属实验性/尽力映射功能；疑似被投毒警告为 BETA 实验性、默认关闭；Windows 沙箱在 AppContainer 不可用时降级为受限令牌方案；macOS 打包版应用内更新要求源码目录与 .venv 仍在。</p>
     </div>
 
     <div class="beta-try">
       <div class="sec-h">
         <h2>从 v1.0.5 升级</h2>
-        <p>替换程序文件即可，.env 与 data/ 不动</p>
+        <p>替换程序文件即可，.env 与 data/ 不动；后续可直接在设置 → 维护检查更新</p>
       </div>
       <div class="step-row">
         <div class="step">
           <div class="n">1</div>
           <h4>替换程序文件</h4>
-          <p>解压覆盖程序目录；配置、会话、记忆与审计原样保留（旧日志会自动迁移到带锚点的格式）。</p>
+          <p>解压覆盖程序目录；配置、会话、记忆与审计原样保留（旧日志会自动迁移到带锚点的格式）。也可在设置 → 维护里检查 GitHub main / beta 更新。</p>
         </div>
         <div class="step">
           <div class="n">2</div>
@@ -239,14 +239,14 @@
         <div class="step">
           <div class="n">3</div>
           <h4>按需体验新功能</h4>
-          <p>设置 → 后端「获取本地后端」；设置标题栏「数据管理」导入/导出会话；DSH 插件默认关闭，按需在权限页开启并添加本地插件目录。</p>
+          <p>设置 → 维护：检查更新 / 清理应用垃圾；设置 → 后端「获取本地后端」；设置标题栏「数据管理」导入/导出会话；DSH 插件与投毒警告默认关闭，按需在权限页开启并添加本地插件目录。</p>
         </div>
       </div>
     </div>
 
     <div class="band" style="margin-top:56px">
       <h2>准备好试 v1.0.6-BETA 了吗？</h2>
-      <p>预发布版本：DSH 插件兼容层与跨平台导入为实验/尽力映射功能，不保证兼容所有插件与平台格式。</p>
+      <p>预发布版本：DSH 插件、MCP 与投毒警告仍为 BETA；DSH 与跨平台导入为实验/尽力映射功能，不保证兼容所有插件与平台格式。</p>
       <div class="cta" style="justify-content:center">
         <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip" download>
           <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
