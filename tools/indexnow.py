@@ -2,9 +2,10 @@
 """Submit lhdesk.com URLs to IndexNow using the key file at the repo root.
 
 Usage:
-  python3 tools/indexnow.py --dry-run   # print the payload only
-  python3 tools/indexnow.py             # submit all sitemap.xml URLs
-  python3 tools/indexnow.py URL ...     # submit specific URLs
+  python3 tools/indexnow.py --dry-run    # print the payload only
+  python3 tools/indexnow.py --wait       # wait up to 300s for the key file to go live
+  python3 tools/indexnow.py              # submit all sitemap.xml URLs
+  python3 tools/indexnow.py URL ...      # submit specific URLs
 """
 from __future__ import annotations
 
@@ -12,6 +13,7 @@ import argparse
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -38,9 +40,40 @@ def sitemap_urls() -> list[str]:
     return [el.text for el in tree.getroot().findall("s:url/s:loc", ns) if el.text]
 
 
+def wait_for_key(key: str, timeout: int) -> bool:
+    key_url = f"https://{HOST}/{key}.txt"
+    deadline = time.time() + timeout
+    attempt = 0
+    while True:
+        attempt += 1
+        sep = "&" if "?" in key_url else "?"
+        req = urllib.request.Request(
+            f"{key_url}{sep}cb={int(time.time())}",
+            headers={"Cache-Control": "no-cache", "User-Agent": "lhdesk-indexnow/1.0"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                body = resp.read().decode("utf-8", "replace").strip()
+            if resp.status == 200 and body == key:
+                print(f"IndexNow key file is live: {key_url}")
+                return True
+        except urllib.error.HTTPError as exc:
+            print(f"waiting for key file ({exc.code})...", file=sys.stderr)
+        except Exception as exc:
+            print(f"waiting for key file ({exc})...", file=sys.stderr)
+        if time.time() >= deadline:
+            print(f"IndexNow key file did not become live within {timeout}s", file=sys.stderr)
+            return False
+        if attempt == 1:
+            print(f"waiting for key file: {key_url}", file=sys.stderr)
+        time.sleep(10)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Submit URLs to IndexNow")
     ap.add_argument("--dry-run", action="store_true", help="print payload without submitting")
+    ap.add_argument("--wait", nargs="?", const=300, type=int, default=0, metavar="SECONDS",
+                    help="wait for the key file to become publicly reachable (default 300s)")
     ap.add_argument("urls", nargs="*", help="override sitemap URLs")
     args = ap.parse_args()
 
@@ -56,6 +89,8 @@ def main() -> int:
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     if args.dry_run:
         return 0
+    if args.wait and not wait_for_key(key, args.wait):
+        return 1
 
     req = urllib.request.Request(
         ENDPOINT,

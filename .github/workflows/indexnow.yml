@@ -1,0 +1,30 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "404.html"
+      - "en/**/index.html"
+      - "v1.0.5/**/index.html"
+      - "v1.0.6-beta/**/index.html"
+      - "sitemap.xml"
+      - "*.txt"
+      - "tools/indexnow.py"
+      - ".github/workflows/indexnow.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Submit sitemap URLs to IndexNow
+        run: python3 tools/indexnow.py --wait 300
