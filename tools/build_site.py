@@ -25,10 +25,8 @@ LAST_MOD = "2026-12-19"
 V106_MOD = "2026-12-22"
 STABLE_DOWNLOAD = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/"
                    "releases/latest/download/LocalHarness.zip")
-PRE_DOWNLOAD = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
-                "download/v1.0.5/LocalHarness.zip")
-RELEASE_PAGE = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
-                "tag/v1.0.5")
+RELEASE_PAGE_V105 = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
+                     "tag/v1.0.5")
 V106_DOWNLOAD = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
                  "download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip")
 V106_RELEASE_PAGE = ("https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/"
@@ -40,10 +38,6 @@ PAGES = [
      "zh": "/", "en": "/en/", "xdefault": "/"},
     {"key": "home", "lang": "en", "out": "en/index.html", "url": "/en/",
      "zh": "/", "en": "/en/", "xdefault": "/"},
-    {"key": "version", "lang": "zh", "out": "v1.0.5/index.html", "url": "/v1.0.5/",
-     "zh": "/v1.0.5/", "en": "/en/v1.0.5/", "xdefault": "/v1.0.5/"},
-    {"key": "version", "lang": "en", "out": "en/v1.0.5/index.html", "url": "/en/v1.0.5/",
-     "zh": "/v1.0.5/", "en": "/en/v1.0.5/", "xdefault": "/v1.0.5/"},
     {"key": "v106", "lang": "zh", "out": "v1.0.6-beta/index.html", "url": "/v1.0.6-beta/",
      "zh": "/v1.0.6-beta/", "en": "/en/v1.0.6-beta/", "xdefault": "/v1.0.6-beta/"},
     {"key": "v106", "lang": "en", "out": "en/v1.0.6-beta/index.html", "url": "/en/v1.0.6-beta/",
@@ -136,7 +130,7 @@ def jsonld(page: dict, content: dict, meta: dict) -> str:
                     "url": SITE + "/",
                     "downloadUrl": STABLE_DOWNLOAD,
                     "softwareVersion": VERSION,
-                    "releaseNotes": absurl("/v1.0.5/" if lang == "zh" else "/en/v1.0.5/"),
+                    "releaseNotes": RELEASE_PAGE_V105,
                     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                     "sameAs": [GITHUB],
                     "inLanguage": in_lang,
@@ -203,6 +197,23 @@ ROBOTS = """User-agent: *
 Allow: /
 
 Sitemap: https://lhdesk.com/sitemap.xml
+"""
+
+
+def legacy_redirect(target: str, lang: str) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url={target}">
+<link rel="canonical" href="{SITE}{target}">
+<title>Redirecting…</title>
+</head>
+<body>
+<p>Redirecting to <a href="{target}">{target}</a>…</p>
+</body>
+</html>
 """
 
 
@@ -281,6 +292,9 @@ def generate() -> tuple[dict[str, str], dict[str, str]]:
     outputs["robots.txt"] = ROBOTS
     outputs["assets/site.css"] = css
     outputs["assets/site.js"] = js
+    # Retired v1.0.5 pre-release page: keep old URLs useful, but out of the sitemap.
+    outputs["v1.0.5/index.html"] = legacy_redirect("/", "zh-CN")
+    outputs["en/v1.0.5/index.html"] = legacy_redirect("/en/", "en")
     validate(outputs, page_meta, content)
     return outputs, page_meta
 
