@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Local Harness v1.0.6-BETA pre-release — Windows sandbox, app updates and plugin compatibility</title>
-<meta name="description" content="Local Harness v1.0.6-BETA pre-release notes: Windows execution sandbox and Unix strict sandbox, in-app updater and app-junk cleanup, experimental DSH / Cordis plugin compatibility layer, audit-chain external anchor + HMAC, session import/export and a local backend guide, plus suspected prompt-poisoning warning, alarms / multi-session concurrency and an IME rendering fix; MCP, DSH plugins and the poison warning stay BETA.">
-<meta name="keywords" content="Local Harness v1.0.6-BETA,pre-release,Windows sandbox,AppContainer,restricted token,Unix strict sandbox,in-app updater,app cleanup,DSH plugins,Cordis,plugin compatibility,local backend,session import export,audit chain,DeepSeek import,ChatGPT import,Claude import,MCP,poison warning,AGPL,desktop agent">
+<title>Local Harness v1.0.6-BETA pre-release — Windows sandbox, app updates, extensions and security hardening</title>
+<meta name="description" content="Local Harness v1.0.6-BETA pre-release notes: Windows execution sandbox (AppContainer preferred, wr_denyuser restricted-token fallback with fail-closed read isolation) and Unix strict allow-list sandbox, in-app updates and app-junk cleanup (v1.0.5 has no built-in updater, so replace files manually once), experimental DSH / Cordis plugin compatibility layer (BETA), local backend guide, audit-chain external anchor + HMAC and dual-write consistency, session import/export, reminder hooks, default-on suspected prompt-poisoning warning (cloud review off by default), agent generate_media tool, Windows CJK output decoding fix, alarms / multi-session concurrency and an IME rendering fix; MCP and DSH plugins stay BETA.">
+<meta name="keywords" content="Local Harness v1.0.6-BETA,pre-release,Windows sandbox,AppContainer,restricted token,Unix strict sandbox,in-app updater,app cleanup,DSH plugins,Cordis,plugin compatibility,local backend,session import export,reminder hooks,default-on poison warning,approval modes,generate_media,Windows output decoding,audit chain,DeepSeek import,ChatGPT import,Claude import,MCP,AGPL,desktop agent">
 <meta name="author" content="Local Harness contributors">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#122A47">
@@ -19,8 +19,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Local Harness">
-<meta property="og:title" content="Local Harness v1.0.6-BETA pre-release — Windows sandbox, app updates and plugin compatibility">
-<meta property="og:description" content="v1.0.6-BETA: Windows execution sandbox and Unix strict sandbox, in-app update check and app-junk cleanup, DSH/Cordis plugin compatibility (BETA), audit-chain HMAC + external anchor, session import/export, local backend guide and an off-by-default poisoning warning; MCP stays BETA.">
+<meta property="og:title" content="Local Harness v1.0.6-BETA pre-release — Windows sandbox, app updates, extensions and security hardening">
+<meta property="og:description" content="v1.0.6-BETA: Windows/Unix execution sandboxes with fail-closed read isolation, in-app updates and cleanup (v1.0.5 has no built-in updater; replace files manually once), DSH/Cordis plugin compatibility (BETA) and MCP, reminder hooks, audit-chain HMAC + external anchor, session import/export, local backend guide, agent media generation and a default-on poison warning; MCP and DSH stay BETA.">
 <meta property="og:url" content="https://lhdesk.com/en/v1.0.6-beta/">
 <meta property="og:image" content="https://lhdesk.com/assets/og-card-en.png">
 <meta property="og:image:width" content="1200">
@@ -29,8 +29,8 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Local Harness v1.0.6-BETA pre-release — Windows sandbox, app updates and plugin compatibility">
-<meta name="twitter:description" content="v1.0.6-BETA: Windows execution sandbox and Unix strict sandbox, in-app update check and app-junk cleanup, DSH/Cordis plugin compatibility (BETA), audit-chain HMAC + external anchor, session import/export, local backend guide and an off-by-default poisoning warning; MCP stays BETA.">
+<meta name="twitter:title" content="Local Harness v1.0.6-BETA pre-release — Windows sandbox, app updates, extensions and security hardening">
+<meta name="twitter:description" content="v1.0.6-BETA: Windows/Unix execution sandboxes with fail-closed read isolation, in-app updates and cleanup (v1.0.5 has no built-in updater; replace files manually once), DSH/Cordis plugin compatibility (BETA) and MCP, reminder hooks, audit-chain HMAC + external anchor, session import/export, local backend guide, agent media generation and a default-on poison warning; MCP and DSH stay BETA.">
 <meta name="twitter:image" content="https://lhdesk.com/assets/og-card-en.png">
 <meta name="twitter:image:alt" content="Local Harness v1.0.6-BETA pre-release">
 <script type="application/ld+json">
@@ -56,11 +56,11 @@
     },
     {
       "@type": "Article",
-      "headline": "Local Harness v1.0.6-BETA pre-release — Windows sandbox, app updates and plugin compatibility",
-      "description": "Local Harness v1.0.6-BETA pre-release notes: Windows execution sandbox and Unix strict sandbox, in-app updater and app-junk cleanup, experimental DSH / Cordis plugin compatibility layer, audit-chain external anchor + HMAC, session import/export and a local backend guide, plus suspected prompt-poisoning warning, alarms / multi-session concurrency and an IME rendering fix; MCP, DSH plugins and the poison warning stay BETA.",
+      "headline": "Local Harness v1.0.6-BETA pre-release — Windows sandbox, app updates, extensions and security hardening",
+      "description": "Local Harness v1.0.6-BETA pre-release notes: Windows execution sandbox (AppContainer preferred, wr_denyuser restricted-token fallback with fail-closed read isolation) and Unix strict allow-list sandbox, in-app updates and app-junk cleanup (v1.0.5 has no built-in updater, so replace files manually once), experimental DSH / Cordis plugin compatibility layer (BETA), local backend guide, audit-chain external anchor + HMAC and dual-write consistency, session import/export, reminder hooks, default-on suspected prompt-poisoning warning (cloud review off by default), agent generate_media tool, Windows CJK output decoding fix, alarms / multi-session concurrency and an IME rendering fix; MCP and DSH plugins stay BETA.",
       "inLanguage": "en",
-      "datePublished": "2026-12-19",
-      "dateModified": "2026-12-22",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
       "author": {
         "@type": "Organization",
         "name": "Local Harness contributors"
@@ -107,7 +107,7 @@
   <div class="wrap beta-hero-inner">
     <div class="beta-kicker">PRE-RELEASE · v1.0.6-BETA</div>
     <h1>v1.0.6-BETA</h1>
-    <div class="tag">This pre-release update adds a Windows execution sandbox and Unix strict sandbox, in-app update checks and app-junk cleanup, an experimental DSH / Cordis plugin compatibility layer, a local backend guide, audit-chain external anchor + HMAC and dual-write consistency, session import/export (including DeepSeek / ChatGPT / Claude / generic JSON·JSONL), an off-by-default suspected prompt-poisoning warning, alarms / multi-session concurrency and a Chinese IME rendering fix. MCP, DSH plugins and the poison warning stay BETA.</div>
+    <div class="tag">This pre-release update adds a Windows execution sandbox (AppContainer preferred, wr_denyuser restricted-token fallback with fail-closed read isolation) and a Unix strict allow-list sandbox, in-app update checks and app-junk cleanup (v1.0.5 has no built-in updater, so replace files manually once), an experimental DSH / Cordis plugin compatibility layer (BETA), a local backend guide, audit-chain external anchor + HMAC and dual-write consistency, session import/export (including DeepSeek / ChatGPT / Claude / generic JSON·JSONL), reminder hooks, a default-on suspected prompt-poisoning warning (cloud review off by default), an optional agent generate_media tool, a Windows CJK output decoding fix, alarms / multi-session concurrency and a Chinese IME rendering fix. MCP and DSH plugins stay BETA.</div>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip" download>
         <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
@@ -117,7 +117,7 @@
         <span>Release notes</span>
       </a>
     </div>
-    <p class="beta-warning">Pre-release: DSH plugins and MCP servers run with your account privileges outside the exec sandbox — only load/connect trusted sources; the poison warning is off by default and advisory only; cross-platform import only parses local export files — only import trusted files.</p>
+    <p class="beta-warning">Pre-release: MCP servers and DSH plugins (BETA) run with your account privileges and are not network-blocked; path scope can be set to follow / strict / narrow / off — only load/connect trusted sources. The suspected prompt-poisoning warning is on by default and advisory only (canaries on by default, cloud review off by default). v1.0.5 has no built-in updater, so replace files manually once to upgrade. Cross-platform import only parses local export files — only import trusted files.</p>
   </div>
 </header>
 
@@ -125,7 +125,7 @@
   <div class="wrap">
     <div class="sec-h">
       <h2>What changed since v1.0.5</h2>
-      <p>A pre-release batch: Windows/Unix sandbox hardening, app updates and cleanup, plugin compatibility, local backends, audit hardening, session migration and input fixes</p>
+      <p>A pre-release batch: Windows/Unix sandbox and approval hardening, app updates and cleanup, DSH/MCP extensions, local backends, audit hardening, session migration, reminder hooks and input fixes</p>
     </div>
     <div class="beta-table-wrap">
       <table class="beta-table">
@@ -139,18 +139,18 @@
         <tbody>
           <tr>
             <td>UI, maintenance and input</td>
-            <td>Seven Settings sub-tabs; one backend card</td>
-            <td>Eight Settings sub-tabs (new Maintenance page for update checks and app-junk cleanup); data management dialog (session import/export); separate Get a local backend card; backend cards ordered LLM → ComfyUI → TTS; Chinese IME preedit disappearing while composing is fixed</td>
+            <td>Seven Settings sub-tabs (including Permissions); one backend card</td>
+            <td>Six Settings sub-tabs; six Security sub-tabs (Permissions / Plugins / Hooks / Monitoring / Logs / Updates &amp; maintenance); data management dialog (session import/export); separate Get a local backend card; backend cards ordered LLM → ComfyUI → TTS; Chinese IME preedit disappearing while composing is fixed</td>
           </tr>
           <tr>
             <td>DSH plugins (BETA)</td>
             <td>None</td>
-            <td>Separate Node sidecar + Cordis-compatible host (Context / Service / defineTool / tools / workspace / storage / scheduler); sync and async paths both check symlink escapes; calls get a real AbortSignal, 120 s timeout, Stop cancellation and input-schema validation; off by default and the sidecar environment is scrubbed with sanitize_env</td>
+            <td>Separate Node sidecar + Cordis-compatible host (Context / Service / defineTool / tools / workspace / storage / scheduler); sync and async paths both check symlink escapes; calls get a real AbortSignal, 120 s timeout, Stop cancellation and input-schema validation; off by default and sidecar environment scrubbed with sanitize_env; MCP and DSH share follow / strict / narrow / off path scope (default follow) and results are wrapped as untrusted data</td>
           </tr>
           <tr>
             <td>In-app updates and cleanup</td>
-            <td>No built-in updater or cleanup button</td>
-            <td>Settings → Maintenance: checks GitHub main / beta, pins the target commit, downloads only from allow-listed HTTPS hosts and rebuilds the git tree SHA to verify the archive; a detached updater waits for the app to quit, replaces files and restarts. Source mode syncs source files; the macOS packaged app updates source, installs changed dependencies if needed, rebuilds and atomically swaps the .app (rollback on failure). Cleanup scans and previews first, then removes only build artifacts, old .app copies, caches, stale update leftovers and backups while keeping source, .venv, .env, data/ and the running app</td>
+            <td>No built-in updater or cleanup button (v1.0.5 requires manual file replacement)</td>
+            <td>Security → Updates &amp; maintenance: checks GitHub main / beta, pins the target commit, downloads only from allow-listed HTTPS hosts and rebuilds the git tree SHA to verify the archive; a detached updater waits for the app to quit, replaces files and restarts. Source mode syncs source files; the macOS packaged app updates source, installs changed dependencies if needed, rebuilds and atomically swaps the .app (rollback on failure). Cleanup scans and previews first, then removes only build artifacts, old .app copies, caches, stale update leftovers and backups while keeping source, .venv, .env, data/ and the running app</td>
           </tr>
           <tr>
             <td>Local backend guide</td>
@@ -160,12 +160,12 @@
           <tr>
             <td>Audit chain</td>
             <td>Single hash chain, SQLite only, no truncation detection</td>
-            <td>JSONL primary + SQLite mirror with dual-write consistency; HMAC + external anchor outside data/; detects truncation/rollback; legacy logs migrate automatically and get a one-time backfill, after which a valid chain shows the normal green “chain verified · N entries” badge; write failures or chain anomalies raise a visible alert</td>
+            <td>JSONL primary + SQLite mirror with dual-write consistency; HMAC + external anchor outside data/; detects truncation/rollback; legacy logs migrate automatically and get a one-time backfill, after which a valid chain shows the normal green “chain verified · N entries” badge; write failures or chain anomalies raise a visible alert; historical anomalies can be accepted as a baseline after GUI confirmation without rewriting old logs</td>
           </tr>
           <tr>
             <td>Security hardening</td>
             <td>Keyword / source / blocked folders / sandbox</td>
-            <td>All DSH/MCP input_schema fields wrapped as untrusted data; DSH dangling symlink rejection; narrow macOS seatbelt / Linux bwrap sandbox + Unix strict allow-list mode + extra granted folders; Windows AppContainer preferred with restricted-token fallback (runtime temporary DENY(read) restored on exit, extra granted folders supported); backend probes reject redirects; Linux masks GUI thread environ; off-by-default suspected prompt-poisoning warning (observer + canaries)</td>
+            <td>All DSH/MCP input_schema fields wrapped as untrusted data; DSH dangling symlink rejection; narrow macOS seatbelt / Linux bwrap sandbox + Unix strict allow-list mode + extra granted folders; Windows AppContainer preferred, wr_denyuser restricted-token fallback (WRITE_RESTRICTED + runtime temporary DENY(read), fail-closed when read isolation cannot be applied, protects workspace-root .env* files); MCP / DSH path scope follow / strict / narrow / off; default-on egress/Git safety reminder hook; manual / observer / allow_all approval modes; default-on suspected prompt-poisoning warning (observer follows the local model by default, cloud review off by default, canaries on by default); backend probes reject redirects; Linux masks GUI thread environ</td>
           </tr>
           <tr>
             <td>Session data</td>
@@ -175,7 +175,7 @@
           <tr>
             <td>Platforms &amp; dependencies</td>
             <td>macOS / Windows / Linux</td>
-            <td>Same; the Windows execution sandbox is now included (AppContainer / restricted-token fallback); DSH needs Node.js 20+ (override with LOCAL_HARNESS_NODE); in-app updates for the macOS packaged app require the build-time source folder and .venv (with PyInstaller) to remain available</td>
+            <td>Same; the Windows execution sandbox is now included (AppContainer preferred / wr_denyuser restricted-token fallback, refuses to start when read isolation fails); DSH needs Node.js 20+ (override with LOCAL_HARNESS_NODE); in-app updates for the macOS packaged app require the build-time source folder and .venv (with PyInstaller) to remain available; v1.0.5 has no built-in updater, so upgrade manually once</td>
           </tr>
         </tbody>
       </table>
@@ -190,17 +190,17 @@
         <div class="beta-card">
           <span class="k">01</span>
           <h3>DSH / Cordis plugin compatibility (BETA)</h3>
-          <p>A separate Node sidecar loads DSH-style plugins and maps @deepseek-ai/cordis and @deepseek-ai/dsh-tools to a local shim (Context / Service / defineTool / tools / workspace / storage / scheduler). Every call needs confirmation and passes keyword, source-tamper and blocked-folder gates; results are wrapped as untrusted data. Calls get a real AbortSignal, a 120 s default timeout, Stop cancellation and validation against the plugin’s original JSON Schema subset; a synchronously blocked sidecar is restarted after a post-timeout health check fails. Its environment is scrubbed with sanitize_env; off by default, no kernel sandbox — only load plugins you trust. Example: examples/dsh_plugins/hello-world.</p>
+          <p>A separate Node sidecar loads DSH-style plugins and maps @deepseek-ai/cordis and @deepseek-ai/dsh-tools to a local shim (Context / Service / defineTool / tools / workspace / storage / scheduler). Every call needs confirmation and passes keyword, source-tamper and blocked-folder gates; results are wrapped as untrusted data. Calls get a real AbortSignal, a 120 s default timeout, Stop cancellation and validation against the plugin’s original JSON Schema subset; a synchronously blocked sidecar is restarted after a post-timeout health check fails. Its environment is scrubbed with sanitize_env; MCP and DSH both support follow / strict / narrow / off path scope (default follows the main sandbox, fail-closed when unavailable); off by default — only load plugins you trust. Example: examples/dsh_plugins/hello-world.</p>
         </div>
         <div class="beta-card">
           <span class="k">02</span>
           <h3>In-app updates and app-junk cleanup</h3>
-          <p>Two new sections under Settings → Maintenance. Update checks look at both GitHub main (stable) and beta (test), pin the target commit, and only allow HTTPS requests to api.github.com / github.com / codeload.github.com; after downloading the archive, the git tree SHA is rebuilt and compared with the pinned commit. After confirmation the app quits gracefully; a detached updater replaces the source and restarts it. The macOS packaged app also updates source, installs changed dependencies when needed, rebuilds and atomically swaps the .app with rollback kept. App-junk cleanup lists build/, dist/build-*, old .app copies, .pyi_cache, __pycache__, the PyInstaller cache, old temp folders, updater staging/backups and old install backups, then removes them after confirmation — never source, .venv, .env, data/ or the running app.</p>
+          <p>Two new sections under Security → Updates &amp; maintenance. v1.0.5 has no built-in updater: upgrade to v1.0.6-BETA by unzipping over the program folder once. After that, update checks look at both GitHub main (stable) and beta (test), pin the target commit, and only allow HTTPS requests to api.github.com / github.com / codeload.github.com; after downloading the archive, the git tree SHA is rebuilt and compared with the pinned commit. After confirmation the app quits gracefully; a detached updater replaces the source and restarts it. The macOS packaged app also updates source, installs changed dependencies when needed, rebuilds and atomically swaps the .app with rollback kept. App-junk cleanup lists build/, dist/build-*, old .app copies, .pyi_cache, __pycache__, the PyInstaller cache, old temp folders, updater staging/backups and old install backups, then removes them after confirmation — never source, .venv, .env, data/ or the running app.</p>
         </div>
         <div class="beta-card">
           <span class="k">03</span>
           <h3>Audit-chain hardening</h3>
-          <p>JSONL is the primary log (HMAC-signed) and SQLite is a mirror synced from it; verify_chain() checks both copies and both chains, detecting edits, middle deletions and dual-write mismatches. An external anchor outside data/ detects tail truncation and rollback; legacy logs migrate on first start with a one-time backfill recorded in the signed anchor/events, and a valid chain now always shows the normal green “chain verified · N entries” badge; write failures or chain anomalies mark a degraded state and raise a UI alert.</p>
+          <p>JSONL is the primary log (HMAC-signed) and SQLite is a mirror synced from it; verify_chain() checks both copies and both chains, detecting edits, middle deletions and dual-write mismatches. An external anchor outside data/ detects tail truncation and rollback; legacy logs migrate on first start with a one-time backfill recorded in the signed anchor/events, and a valid chain now always shows the normal green “chain verified · N entries” badge; write failures or chain anomalies mark a degraded state and raise a UI alert, and historical anomalies can be accepted as a baseline after a second GUI confirmation without rewriting old logs.</p>
         </div>
         <div class="beta-card">
           <span class="k">04</span>
@@ -210,27 +210,27 @@
         <div class="beta-card">
           <span class="k">05</span>
           <h3>Security and sandbox hardening</h3>
-          <p>All DSH/MCP input_schema descriptions, property names, enums, defaults and examples are treated as untrusted data and restored before execution; DSH rejects dangling symlink writes and opens files with O_NOFOLLOW; narrow macOS seatbelt / Linux bwrap sandbox, plus a new Unix strict allow-list mode and extra granted sandbox folders; Windows gets an execution sandbox: AppContainer is preferred, and the restricted-token fallback combines logon/synthetic SID grants, deny INTERACTIVE and a runtime temporary DENY(read) to isolate protected paths (restored on exit/timeout; while active, same-user GUI processes also cannot read those paths), with extra read-write / read-only folder grants; Linux masks GUI thread environ; anchor/key writes use fsync and keychain secrets never appear in argv; adds an off-by-default suspected prompt-poisoning warning — after untrusted content was read, guarded actions are reviewed by an independent observer (high upgrades the confirm bar to a red warning), and canary decoy hits warn directly (advisory only, not a replacement for confirmation or sandboxing).</p>
+          <p>All DSH/MCP input_schema descriptions, property names, enums, defaults and examples are treated as untrusted data and restored before execution; DSH rejects dangling symlink writes and opens files with O_NOFOLLOW; narrow macOS seatbelt / Linux bwrap sandbox plus a Unix strict allow-list mode and extra granted sandbox folders; MCP/DSH path scope supports follow / strict / narrow / off (default follows the main sandbox, fail-closed when the sandbox is unavailable); Windows execution sandbox prefers AppContainer, with a wr_denyuser restricted-token fallback using WRITE_RESTRICTED and a runtime temporary DENY(read) to isolate protected paths (including workspace-root .env, .env.local and .env.production), refusing to start (fail-closed) if read isolation cannot be applied, with extra read-write / read-only folder grants; default-on egress/Git safety reminder hook and default-on suspected prompt-poisoning warning (observer follows the current local model by default, cloud review off by default, canaries on by default; advisory only); manual / observer / allow_all approval modes; Linux masks GUI thread environ; anchor/key writes use fsync and keychain secrets never appear in argv.</p>
         </div>
         <div class="beta-card">
           <span class="k">06</span>
           <h3>Local backends, UI and verification</h3>
-          <p>A separate Get a local backend card under Settings → Backends detects LM Studio / Ollama / llama.cpp / vLLM / ComfyUI via localhost probes and common install paths; running engines fill LOCAL_BASE_URL / MEDIA_BASE_URL in one click, while missing ones offer official website / GitHub links, a copyable install command and Ask the assistant (only shown when an LLM backend is running). Settings now has eight sub-tabs including Maintenance, with tighter sub-tab buttons; fixes Chinese IME preedit disappearing; adds background alarms (set_alarm / list_alarms / cancel_alarm) and concurrent multi-session runs with results routed to the originating session. The local full suite passes 239 tests (25 skipped by platform/environment), including updater, cleanup, Windows sandbox, DSH and poison-guard regressions.</p>
+          <p>A separate Get a local backend card under Settings → Backends detects LM Studio / Ollama / llama.cpp / vLLM / ComfyUI via localhost probes and common install paths; running engines fill LOCAL_BASE_URL / MEDIA_BASE_URL in one click, while missing ones offer official website / GitHub links, a copyable install command and Ask the assistant (only shown when an LLM backend is running). The Security page adds Hooks (default egress/Git safety reminder), Monitoring (poison observer and canaries, on by default but cloud review off by default) and Updates &amp; maintenance; Settings has six sub-tabs and Security has six. Fixes Chinese IME preedit disappearing; adds background alarms (set_alarm / list_alarms / cancel_alarm), concurrent multi-session runs with results routed to the originating session, reminder hooks (SessionStart / UserPromptSubmit / PreToolUse / PostToolUse / PreCompact / Stop) and an optional agent generate_media tool (off by default, confirmation per call, result returns to the inbox for iterative revision). The local full suite passes 339 tests (some skipped by platform/environment).</p>
         </div>
       </div>
-      <p class="beta-extra">MCP stays BETA (off by default, local stdio only; server processes run outside the exec sandbox). DSH plugins (BETA, experimental) and cross-platform import are experimental / best-effort; the suspected prompt-poisoning warning is BETA experimental and off by default; Windows falls back to the restricted-token strategy when AppContainer is unavailable; in-app updates for the macOS packaged app require the source folder and .venv to remain available.</p>
+      <p class="beta-extra">MCP stays BETA (off by default, local stdio only; server path scope can follow the main sandbox, but network is not blocked). DSH plugins (BETA, experimental) and cross-platform import are experimental / best-effort; the suspected prompt-poisoning warning is now stable and on by default (cloud review off by default, canaries on by default, advisory only); the Windows restricted-token fallback refuses to start when temporary read isolation cannot be applied (fail-closed); v1.0.5 has no in-app update or cleanup and needs one manual file replacement to reach this build; in-app updates for the macOS packaged app require the source folder and .venv to remain available.</p>
     </div>
 
     <div class="beta-try">
       <div class="sec-h">
         <h2>Upgrading from v1.0.5</h2>
-        <p>Replace the program files; .env and data/ stay untouched. Future updates can be checked from Settings → Maintenance</p>
+        <p>v1.0.5 has no built-in updater: unzip over the program folder once to upgrade to v1.0.6-BETA; after that, use Security → Updates &amp; maintenance. .env and data/ stay untouched</p>
       </div>
       <div class="step-row">
         <div class="step">
           <div class="n">1</div>
           <h4>Replace the program files</h4>
-          <p>Unzip over the program folder; config, sessions, memory and audit remain intact (legacy audit logs migrate automatically to the anchored format). You can also check GitHub main / beta from Settings → Maintenance.</p>
+          <p>Unzip over the program folder; config, sessions, memory and audit remain intact (legacy audit logs migrate automatically to the anchored format). v1.0.5 has no self-update, so replace files manually once; after upgrading, check GitHub main / beta from Security → Updates &amp; maintenance.</p>
         </div>
         <div class="step">
           <div class="n">2</div>
@@ -240,14 +240,14 @@
         <div class="step">
           <div class="n">3</div>
           <h4>Try the new features</h4>
-          <p>Settings → Maintenance for update checks and app-junk cleanup; Settings → Backends → Get a local backend; Settings title bar → Data to import/export sessions; DSH plugins and the poison warning stay off by default — enable them in Permissions and add a local plugin folder.</p>
+          <p>Security → Updates & maintenance for update checks and app-junk cleanup; Settings → Backends → Get a local backend; Settings title bar → Data to import/export sessions; Security → Plugins for MCP / DSH, Security → Hooks for reminders, Security → Monitoring for the poison warning and canaries; agent media generation is off by default — enable it in Security → Permissions.</p>
         </div>
       </div>
     </div>
 
     <div class="band" style="margin-top:56px">
       <h2>Ready to try v1.0.6-BETA?</h2>
-      <p>Pre-release: DSH plugins, MCP and the poison warning remain BETA; the DSH layer and cross-platform import are experimental / best-effort and do not guarantee every plugin or platform format works.</p>
+      <p>Pre-release: MCP and DSH plugins remain BETA; the DSH layer and cross-platform import are experimental / best-effort and do not guarantee every plugin or format works; the suspected prompt-poisoning warning is on by default but advisory only, and cloud review is off by default; only load / connect / import trusted sources.</p>
       <div class="cta" style="justify-content:center">
         <a class="btn btn-primary" href="https://github.com/H8rjgcwy74-lgtm/LocalHarness/releases/download/v1.0.6-BETA/LocalHarnessv1.0.6-BETA.zip" download>
           <svg class="ico-line" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>

@@ -134,12 +134,12 @@
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3"/></svg></div>
         <h3>本地运行</h3>
-        <p>工作区自由读写；对外仅有一个受限的云端搜索通道，需人工配置与确认；模型默认连接本机 OpenAI 兼容服务。</p>
+        <p>工作区自由读写；默认启用的出网通道是受限的云端搜索 ask_cloud（需人工配置与确认）；web_fetch、代码执行等能力需手动开启并逐条确认，shell 本身仍可联网；模型默认连接本机 OpenAI 兼容服务。</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 7.5-8 9-4.6-1.5-8-4-8-9V7l8-4z"/></svg></div>
         <h3>隐私安全</h3>
-        <p>API key 单独存放、权限收紧；执行子进程默认清洗环境，macOS/Linux 用窄口径沙箱拒绝敏感路径，支持自定义禁止访问的文件夹；高危命令单独红色确认。</p>
+        <p>API key 单独存放、权限收紧；执行子进程默认清洗环境，macOS/Linux 用窄口径沙箱拒绝敏感路径（v1.0.6-BETA 新增 Windows AppContainer 优先 / 受限令牌 fail-closed 沙箱），支持自定义禁止访问的文件夹；高危命令单独红色确认。</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></div>
@@ -149,7 +149,7 @@
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 10h8M8 14h5"/></svg></div>
         <h3>日志审计</h3>
-        <p>全部事件落盘、哈希链校验；关键词、源码、沙箱或自定义禁区拦截时主动告警并记审计；图形化筛选与导出，实时显示校验状态；静默异常限流落盘。</p>
+        <p>全部事件落盘、哈希链校验（v1.0.6-BETA 升级为 JSONL 主记录 + SQLite 镜像、HMAC 签名与 data/ 外外部锚点）；关键词、源码、沙箱或自定义禁区拦截时主动告警并记审计；图形化筛选与导出，实时显示校验状态；静默异常限流落盘。</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
@@ -200,7 +200,7 @@
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 7.5-8 9-4.6-1.5-8-4-8-9V7l8-4z"/><path d="M12 8v4M12 16h.01"/></svg></div>
         <h3>执行沙箱与高危确认</h3>
-        <p>run_bash / run_cmd / run_python 默认不注册；开启后逐条确认，关键词与源码闸门先行拦截；macOS/Linux 提供窄口径执行沙箱（环境清洗 + 敏感路径拒绝）；高危命令单独红色确认。</p>
+        <p>run_bash / run_cmd / run_python 默认不注册；开启后逐条确认，关键词与源码闸门先行拦截；macOS/Linux 提供窄口径执行沙箱（环境清洗 + 敏感路径拒绝），v1.0.6-BETA 新增 Windows AppContainer 优先 / 受限令牌 fail-closed 沙箱与 Unix strict 允许列表；高危命令单独红色确认。</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div>
@@ -210,12 +210,22 @@
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
         <h3>权限按需开启</h3>
-        <p>六个默认关闭的权限开关：全文件访问、代码执行、写 skill、web_fetch、MCP（BETA）、后端控制；保存后热更新，高风险操作逐次确认。</p>
+        <p>六个默认关闭的权限开关（v1.0.6-BETA 增至九个并加入审批模式与默认开启的投毒警告）：全文件访问、代码执行、写 skill、web_fetch、MCP（BETA）、后端控制；保存后热更新，高风险操作逐次确认。</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 3z"/><path d="M8 9h8M8 12h5"/></svg></div>
         <h3>对话与输入体验</h3>
         <p>会话列表、拖拽上传与内联文件胶囊、图片/视频自动适配、长会话分页加载与工具块折叠释放、会话专属文件夹、实时错误与拦截提示。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 01-4 4 4 4 0 01-4-4V4zM12 12v4M8 20h8"/><path d="M5 8H4M20 8h-1"/></svg></div>
+        <h3>扩展与提醒钩子</h3>
+        <p>v1.0.6-BETA 新增：MCP 本地 stdio server 与 DSH / Cordis 插件兼容层（均 BETA、默认关闭、逐次确认、结果按不可信数据处理，路径范围支持 follow / strict / narrow / off）；提醒钩子在 6 个生命周期节点注入已确认提醒，默认开启出网 / Git 安全提醒，可经确认管理。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M4 7l8-3 8 3M9 12l2 2 4-4"/></svg></div>
+        <h3>会话迁移、更新与维护</h3>
+        <p>v1.0.6-BETA 新增：会话数据管理支持原生 .lhsessions.zip 无损回导与 Markdown 只读导出，兼容 DeepSeek / ChatGPT / Claude / 通用格式；v1.0.6-BETA 新增「安全 → 更新与维护」应用内检查 GitHub main / beta 更新与垃圾清理（v1.0.5 无内置更新器，需先手动替换一次）。</p>
       </div>
     </div>
   </div>
